@@ -1,0 +1,14 @@
+# Changelog
+
+## Unreleased
+
+Record changes with links to the commits and synthetic checks that verify them.
+
+## 0.9.0 · First public preview
+
+- Added the sanitized Windows desktop prototype with quick entry, offline organization and evidence search.
+- Included the review-first browser prototype, a synthetic demo and test fixtures.
+- Documented the previously private milestones in [JOURNEY.md](JOURNEY.md).
+- Kept live model calls off in the launcher. No private database migration is included.
+
+The internal phase numbers in the lab describe development steps. Public versions start here.

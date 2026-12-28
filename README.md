@@ -1,1 +1,46 @@
-# muddassir-os
+# Muddassir OS
+
+**A Windows desktop lab for turning scattered notes into a searchable work log.**
+
+I use several AI assistants. A week later, I can usually remember the question I asked, but I have to dig through chats to find out what I actually tried. I built Muddassir OS to keep a record of that distinction.
+
+[Engineering journal](JOURNEY.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Privacy and security](SECURITY.md)
+
+### Try the two-minute demo
+
+Use a disposable, non-synced Windows directory with Python 3.11+ and Tk. The desktop demo uses the Python standard library. Use fictional data only.
+
+```powershell
+git clone https://github.com/Muddassir-04/muddassir-os.git
+cd muddassir-os
+python -B -S src/Muddassir.pyw
+```
+
+Paste the [example notes](examples/demo.txt) into the main editor.
+
+> I tested a baseline on 20 fictional cases.<br>
+> I learned why recall changes with the threshold.<br>
+> Tomorrow I will compare workflow latency.
+
+1. Click **Organize**. Review the proposed labels and select **Save reviewed lines**.
+2. Click **Ask memory**, type `planned automation` and check the result. The workflow comparison should be labeled **PLAN**. The completed baseline should stay out of this search.
+3. Open **Today** to see completed work, learning and plans separately. Use **F8** in the app for quick entry. Quick entry saves directly on Enter.
+
+### What runs today
+
+| Component | Behavior |
+| --- | --- |
+| Desktop | Tkinter desk, floating widget and SQLite persistence |
+| Organizer | Editable suggestions from rules. Ambiguous sentences can stay unclassified. |
+| Recall | Ranked keyword and synonym matches with original dates and labels |
+| Reviews | Private daily and weekly previews, optional snapshots and selected Word exports |
+| Browser prototype | User-initiated preview of topic tags from supported sites |
+| Experiments | Compare paired trials and flag added critical misses for human review |
+
+**Public preview v0.9.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
+
+### Development
+
+See [testing instructions](docs/TESTING.md) for the 23 Python checks and three JavaScript suites. Record each milestone in the [journal](JOURNEY.md) and [changelog](CHANGELOG.md). Keep personal data, model files and generated reports out of Git.
+
+The database is unencrypted and sits outside this checkout. Read [SECURITY.md](SECURITY.md) before trying any integrations.

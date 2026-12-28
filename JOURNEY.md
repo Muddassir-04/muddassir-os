@@ -1,0 +1,29 @@
+# Building Muddassir OS
+
+These are retrospective notes from the private prototype. The public Git history starts with the first sanitized preview.
+
+## 19 December 2026 · Where did I leave that decision?
+
+I wanted a single place to capture work without interrupting it. A folder of Markdown files helped with long-term context, but recurring updates needed dates and categories. I moved daily entries into SQLite. A same-day duplicate check made it safer to paste a note twice.
+
+## 20 December · When a chat is a weak signal
+
+The extension recognized a standalone chat but counted zero prompts on a project page. A different layout was enough to break extraction. I added synthetic page fixtures and kept chat topics separate from work records. Asking how to build a classifier is evidence of interest. It does not establish that I built one.
+
+## 22 December · A privacy trade-off
+
+Background capture was convenient, but a browser profile can contain more than one account. I replaced automatic scanning in the public prototype with an explicit preview and send step. The extension still cannot verify account ownership. I also separated the demo database from the code and kept model access off by default.
+
+## 25 December · A failing test worth keeping
+
+The Word export screen rejected restricted text. Calling the underlying writer directly still produced a document. I reproduced that with a fictional marker, moved the check into the writer and kept a [regression test](tests/test_integration.py). A second lesson came from the desktop. Global shortcut registration failed in the test environment, so the widget also opens from an in-app key.
+
+## 28 December · Making the offline path useful
+
+A local inference experiment raised an unresolved telemetry concern. I kept the model disabled and focused on what could work offline. The organizer suggests labels and waits for review. Recall maps related terms such as workflow and automation and retains the date of each match.
+
+## Next experiment
+
+Build a small set of fictional queries with known answers. Compare exact keyword search against the current synonym ranking. Track whether the right entry appears among the first three results and how often a plan is mistaken for completed work.
+
+For each future entry, use the [milestone template](docs/MILESTONE.md).

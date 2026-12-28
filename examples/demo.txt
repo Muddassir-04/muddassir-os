@@ -1,0 +1,3 @@
+I tested a baseline on 20 fictional cases.
+I learned why recall changes with the threshold.
+Tomorrow I will compare workflow latency.

@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Muddassir OS | Review this chat",
+  "version": "1.4",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:47651/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

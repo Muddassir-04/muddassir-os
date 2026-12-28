@@ -1,0 +1,24 @@
+# Public source allowlist. Inspect staged changes before every push.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/SECURITY.md
+!/ARCHITECTURE.md
+!/ROADMAP.md
+!/JOURNEY.md
+!/CHANGELOG.md
+!/src/
+!/src/*.py
+!/src/*.pyw
+!/bridge/
+!/bridge/*.js
+!/bridge/manifest.json
+!/bridge/popup.html
+!/tests/
+!/tests/test_*.py
+!/tests/test_*.cjs
+!/docs/
+!/docs/*.md
+!/examples/
+!/examples/demo.txt
