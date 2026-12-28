@@ -63,20 +63,45 @@ def due(db, now):
 
 
 def priorities(db, today):
-    since = (today-timedelta(days=29)).isoformat()
-    counts = dict(db.execute("""SELECT topic, count(*) FROM interests JOIN signals USING(provider,event)
-        WHERE seen BETWEEN ? AND ? AND kind IN ('question','blocked') GROUP BY topic""",
-        (since,today.isoformat())))
-    rows = evidence(db,today-timedelta(days=29),today)
-    result = []
+    start = today - timedelta(days=29)
+    counts = {}
+    for key,provider,kind,total in db.execute("""
+            SELECT topic, provider, kind, count(*)
+            FROM interests JOIN signals USING(provider,event)
+            WHERE seen BETWEEN ? AND ? AND kind IN ('question','blocked')
+            GROUP BY topic,provider,kind""", (start.isoformat(),today.isoformat())):
+        if provider in memory.PROVIDERS:
+            counts.setdefault(key,{}).setdefault(provider,{})[kind]=total
+
+    notes = [(k,n) for _,k,n in evidence(db,start,today) if eligible(n)]
+    result=[]
     for key,pattern in zip(memory.TOPICS,memory.PATTERNS):
-        kinds = [k for _,k,n in rows if re.search(pattern,n,re.I)]
-        need = counts.get(key,0) + 2*kinds.count("blocked")
-        practice = kinds.count("done")+kinds.count("learned")
-        if need or practice:
-            title,tip = memory.TOPICS[key]
-            result.append((need, key, f"{title}\n{counts.get(key,0)} chat questions or possible blockers seen, "
-                f"{kinds.count('blocked')} blocker notes, {practice} work or learning notes.\n{tip}"))
+        sources=counts.get(key,{})
+        questions=sum(v.get("question",0) for v in sources.values())
+        possible=sum(v.get("blocked",0) for v in sources.values())
+        kinds=[k for k,n in notes if re.search(pattern,n,re.I)]
+        practice=kinds.count("done")+kinds.count("learned")
+        blockers=kinds.count("blocked")
+        if not (sources or practice or blockers):
+            continue
+        # Cap repeats from one source. A question is not a skill assessment.
+        need=3*min(2,blockers)+len(sources)+int(bool(possible))
+        title,tip=memory.TOPICS[key]
+        summary=[title]
+        if sources:
+            detail=", ".join(f"{p} ({sum(v.values())})" for p,v in sorted(sources.items()))
+            summary.append(f"Questions: {questions}   Possible blockers: {possible}   Sources: {len(sources)}\n{detail}")
+        summary.append(f"Blocker notes: {blockers}   Work or learning notes: {practice}")
+        if blockers:
+            summary.append("Check whether the recorded blocker still applies before retrying.")
+        elif possible:
+            summary.append("Confirm the possible blocker with one reproducible example.")
+        elif practice:
+            summary.append("Review your earlier result and test a different case.")
+        else:
+            summary.append("No matching practice note yet. Try a small example.")
+        summary.append(tip)
+        result.append((need,key,"\n".join(summary)))
     return sorted(result,reverse=True)
 
 

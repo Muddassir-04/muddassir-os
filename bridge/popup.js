@@ -17,12 +17,12 @@ el("review").onclick=async()=>{
   const tab=await current();
   const [frame]=await chrome.scripting.executeScript({target:{tabId:tab.id},files:["topics.js","scan.js"]});
   const origin=new URL(tab.url).origin;
-  const rows=(frame.result||[]).map(r=>({...r,event:crypto.randomUUID()}));
+  const rows=frame.result||[];
   if(!rows.every(r=>valid(r,origin)))throw Error("Invalid metadata.");
   if(!rows.length)return status("No matching prompts.");
   source=tab;
   pending=rows;
-  status(rows.map(r=>r.provider+" / "+r.kind+" / "+r.topics.join(", ")).join("\n")+"\nRepeat previews can duplicate counts.");
+  status(rows.map(r=>r.provider+" / "+r.kind+" / "+r.topics.join(", ")).join("\n")+"\nThe desk skips unchanged message IDs. Reloads can duplicate counts.");
   el("save").disabled=false;
  }catch(e){status("Check personal confirmation, supported tab and permissions.")}
 };
@@ -44,7 +44,7 @@ el("save").onclick=async()=>{
    const reply=await fetch("http://127.0.0.1:47651/topics",{method:"POST",headers:{"X-Pair":pair.code},body:JSON.stringify(row),credentials:"omit",redirect:"error",signal:AbortSignal.timeout(4000)});
    if(reply.status!==204)throw Error();
   }
-  status("Sent "+rows.length+" tag sets. Do not resend this chat.");
+  status("Sent "+rows.length+" tag sets. The desk ignores duplicate IDs.");
  }catch{
   reset();await chrome.storage.session.remove("pair");status("Stopped. Check pairing. Some tags may already be saved.");
  }

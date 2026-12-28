@@ -30,3 +30,10 @@ Both database symbols refer to tables in the same SQLite file. Reports use dated
 | [src/chief.py](src/chief.py) | Review windows, drafts, scoring and experimental retrieval |
 
 The launcher uses a separate demo data directory. CLI and MCP use a different root under local app data. Automatic reviews require an open desktop session. They use India time and update the latest due daily and Friday windows.
+
+
+## Practice priority rules
+
+For each topic over the last 30 days, add three points per explicit blocker note (up to two notes), one per distinct provider with a question or possible blocker, and one if any possible blocker was seen. Work and learning notes change the exercise prompt. Observation dates are not original conversation dates. No scores are written to disk.
+
+The isolated page script holds a WeakMap from message nodes to a random event ID and a signature of inferred tags. The popup forwards the ID unchanged after approval. SQLite enforces uniqueness per provider, event and topic. A reused node with identical labels can undercount an edit. Rebuilt nodes can overcount it. The script retains neither prompt text nor persistent prompt fingerprints.

@@ -30,6 +30,12 @@ Paste the [example notes](examples/demo.txt) into the main editor.
 
 Open **Briefing** to revisit your latest plan or blocker from the past seven days. The desk also opens on this view. It links up to three related notes from the last 30 days using shared terms and synonyms. Dates use India time. A match is a prompt to review the evidence, never an automatic status change.
 
+### Where to practice next
+
+Open **Chief of Staff → Practice priorities**. The 30-day view groups approved question and possible-blocker tags by topic and assistant. It shows your own work and learning notes separately. Repeated questions on one platform increase its visible total without continually raising its priority.
+
+Browser capture requires confirmation, preview and explicit sending. Reloads and rebuilt pages can still duplicate counts. Use fictional chats only.
+
 ### What runs today
 
 | Component | Behavior |
@@ -41,10 +47,10 @@ Open **Briefing** to revisit your latest plan or blocker from the past seven day
 | Browser prototype | User-initiated preview of topic tags from supported sites |
 | Experiments | Compare paired trials and flag added critical misses for human review |
 
-**Public preview v0.10.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
+**Public preview v0.11.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
 
 ### Development
 
-See [testing instructions](docs/TESTING.md) for the 27 Python checks and three JavaScript suites. Record each milestone in the [journal](JOURNEY.md) and [changelog](CHANGELOG.md). Keep personal data, model files and generated reports out of Git.
+See [testing instructions](docs/TESTING.md) for the 30 Python checks and three JavaScript suites. Record each milestone in the [journal](JOURNEY.md) and [changelog](CHANGELOG.md). Keep personal data, model files and generated reports out of Git.
 
 The database is unencrypted and sits outside this checkout. Read [SECURITY.md](SECURITY.md) before trying any integrations.

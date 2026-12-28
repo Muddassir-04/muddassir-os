@@ -6,14 +6,14 @@ const sources = {
  "gemini.google.com":["Gemini",["user-query",'[data-test-id="user-query"]']],
  "grok.com":["Grok",['[data-testid="user-message"]','[data-message-author-role="user"]','.message-bubble.user']]
 };
-function collect(doc,host){
+function collect(doc,host,nodes=new Map()){
  const texts=new Set();
  function add(el){
    if(!el || !el.getClientRects().length ||
       el.closest('[contenteditable="true"],form,[data-message-author-role="assistant"],[data-turn="assistant"]') ||
       el.querySelector('textarea,[contenteditable="true"],[data-message-author-role="assistant"],[data-turn="assistant"]'))return;
    const text=el.innerText.trim();
-   if(text && text.length<=8000)texts.add(text);
+   if(text && text.length<=8000 && !texts.has(text)){texts.add(text);nodes.set(text,el);}
  }
  if(!sources[host])return [];
  for(const selector of sources[host][1]){
@@ -34,6 +34,23 @@ if(typeof module!=="undefined")module.exports={collect};
 else {
  const host=location.hostname;
  if(document.hidden || !Object.hasOwn(sources,host))return [];
- return collect(document,host).slice(-60).map(t=>globalThis.mosClassify(t,sources[host][0])).filter(Boolean);
+ // The extension's isolated world survives popup closes for this document.
+ // Weak keys release detached message nodes. Never retain prompt strings.
+ const state=globalThis.mosPreviewState ??= {events:new WeakMap()};
+ const nodes=new Map();
+ const rows=[];
+ for(const text of collect(document,host,nodes).slice(-60)){
+   const tags=globalThis.mosClassify(text,sources[host][0]);
+   if(!tags)continue;
+   const node=nodes.get(text);
+   const signature=JSON.stringify(tags);
+   let cached=state.events.get(node);
+   if(!cached || cached.signature!==signature){
+     cached={signature,event:crypto.randomUUID()};
+     state.events.set(node,cached);
+   }
+   rows.push({...tags,event:cached.event});
+ }
+ return rows;
 }
 })();

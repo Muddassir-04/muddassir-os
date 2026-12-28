@@ -4,6 +4,13 @@
 
 Record changes with links to the commits and synthetic checks that verify them.
 
+## 0.11.0 · Cross-platform practice suggestions
+
+- Group questions and possible blockers by provider and topic over 30 days.
+- Give recorded blockers more weight and cap the effect of repeated chat questions.
+- Reuse IDs for unchanged message blocks in the same document in extension 1.5.
+- Keep browser preview and sending manual. No existing records are removed.
+
 ## 0.10.0 · Offline daily briefing
 
 - Added a read-only startup briefing with dated follow-ups and related evidence.

@@ -12,7 +12,7 @@ const context=vm.createContext({
   tabs:{query:async()=>[{id:1,url:"https://chatgpt.com/c/synthetic"}]},
   scripting:{executeScript:async()=>{
    executions++;
-   return [{result:[{provider:"ChatGPT",kind:"question",topics:["retrieval"]}]}];
+   return [{result:[{provider:"ChatGPT",event:"00000000-0000-4000-8000-000000000001",kind:"question",topics:["retrieval"]}]}];
   }},
   storage:{
    session:{get:async()=>({}),remove:async()=>{},clear:async()=>{clears++}},

@@ -28,6 +28,12 @@ A search for “planned automation” could return completed work about the same
 
 The expected record appeared in the first three matches for all six hand-picked queries in the [fixture](tests/test_briefing.py). This is a regression check. A larger comparison with plain keyword search is still open.
 
+## 28 December 2026 · When a retry looks like a new interest
+
+A second preview used to assign a new random ID to every message. SQLite correctly saved those IDs as new events. I moved ID assignment to the page and used weak references to message blocks. Retrying a preview no longer requires storing a copy of the prompt. A rebuilt message can still receive a new ID.
+
+A ranking test asks which topic to practice if one assistant has ten coding questions and two assistants each have one retrieval question. Retrieval now ranks first. This is a way to choose a practice exercise, not a judgment about competence.
+
 ## Next experiment
 
 Build a small set of fictional queries with known answers. Compare exact keyword search against the current synonym ranking. Track whether the right entry appears among the first three results and how often a plan is mistaken for completed work.

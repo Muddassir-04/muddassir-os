@@ -4,7 +4,8 @@
 
 - [ ] Measure recall on a fixed set of synthetic questions and expected record IDs.
 - [ ] Test false matches for negation, conditional language and multi-step plans.
-- [ ] Prevent double counting when previewing the same chat twice.
+- [x] Prevent duplicate counts for unchanged message blocks on the same open page.
+- [ ] Evaluate privacy-safe duplicate detection across reloads and rebuilt pages.
 - [ ] Improve widget accessibility and keyboard navigation.
 
 ## Before a stable 1.0
