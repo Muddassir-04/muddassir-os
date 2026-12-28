@@ -139,17 +139,9 @@ def panel(app,db,secret):
         for key,n,p in ranked(db):
             title,tip=TOPICS[key]
             out.insert('end',f'{title}  |  {n} matches  |  {p}\n{tip}\n\n')
-        if not ranked(db):out.insert('end','No matches yet. Import a chat JSON or ZIP, or start the listener and pair the browser extension.')
+        if not ranked(db):out.insert('end','No browser tags yet. Reviewed import summaries are in Memory > Saved.')
     def ingest():
-        if not messagebox.askyesno("Personal data only","Confirm this is an approved personal chat export with no organizational material.",parent=w,default="no"):return
-        f=filedialog.askopenfilename(parent=w,filetypes=[('Chat exports','*.zip *.json')])
-        if not f:return
-        kinds={}
-        try:items=load(Path(f),src.get(),secret,kinds)
-        except Exception:return messagebox.showerror('Import','Unsupported, oversized or invalid chat file. See README.',parent=w)
-        count=sum(store(db,src.get(),e,t,'unknown') for e,t in items.items())
-        status.set(f'{count} new topic matches. Zero may mean duplicates, unsupported format or no matching topics.')
-        refresh()
+        app.open_center(src.get())
     def toggle():
         if getattr(app,'listener',None):
             app.listener.shutdown();app.listener.server_close();app.listener=None
@@ -169,8 +161,8 @@ def panel(app,db,secret):
         if messagebox.askyesno("Add to Experiment backlog?",problem+"\n\n"+test+"\n\nInterest alone does not establish business impact.",parent=w):
             day=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5,minutes=30))).date().isoformat()
             status.set("Added to Daily review > Experiment backlog" if workflow.promote(db,day,problem,test) else "Already suggested today")
-    ttk.Button(w,text='Preview controlled experiment for top engineering topic',command=propose).pack(before=out)
-    ttk.Button(w,text='Learning review and Qwen coaching',command=lambda:insights.panel(w,db)).pack(before=out)
+    ttk.Button(w,text='Preview Experiment experiment for top engineering topic',command=propose).pack(before=out)
+    ttk.Button(w,text='Review captured topics',command=lambda:insights.panel(w,db)).pack(before=out)
     def clear():
         if getattr(app,'listener',None):return status.set("Stop the listener before forgetting tags.")
         if messagebox.askyesno('Forget',f'Remove saved topic matches for {src.get()}?',parent=w):
@@ -187,6 +179,6 @@ def panel(app,db,secret):
             if time.monotonic()>=app.listener.deadline:toggle()
             else:refresh()
         w.after(8000,tick)
-    for text,fn in [('Import JSON / ZIP',ingest),('Start / stop listener',toggle),('Refresh',refresh),('Forget source',clear)]:
+    for text,fn in [('Review personal export',ingest),('Start / stop listener',toggle),('Refresh',refresh),('Forget source',clear)]:
         ttk.Button(bar,text=text,command=fn).pack(side='left',padx=4)
     w.protocol('WM_DELETE_WINDOW',close);refresh();tick()

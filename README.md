@@ -53,10 +53,16 @@ Open **Experiment lab** or **LinkedIn studio** from the sidebar. The latter crea
 | Browser prototype | User-initiated preview of topic tags from supported sites |
 | Experiments | Compare paired trials and flag added critical misses for human review |
 
-**Public preview v0.12.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
+**Public preview v0.13.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
 
 ### Development
 
 See [testing instructions](docs/TESTING.md) for the 32 Python checks and three JavaScript suites. Record each milestone in the [journal](JOURNEY.md) and [changelog](CHANGELOG.md). Keep personal data, model files and generated reports out of Git.
 
 The database is unencrypted and sits outside this checkout. Read [SECURITY.md](SECURITY.md) before trying any integrations.
+
+### Compare two approaches offline
+
+Open **Daily desk → AI Orchestration → Example** for a fictional comparison. Record paired results manually. A critical miss blocks a recommendation. With fewer than three pairs, results are exploratory. Save a decision to Memory only after review.
+
+Use **Memory** to review fictional imports. Morning and evening briefings link back to evidence and switch at 17:35 IST. Model calls are blocked even when the environment requests them.

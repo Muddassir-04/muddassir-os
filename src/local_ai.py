@@ -2,18 +2,7 @@ import os
 import http.client,json,math
 MODEL="qwen3:1.7b"
 def call(endpoint,model=MODEL,**args):
-    if os.environ.get("MUDDASSIR_OFFLINE_AI")!="1":
-        raise PermissionError("Model connections disabled")
-    if (endpoint,model) not in {("chat",MODEL),("chat","qwen3:4b"),("embed","nomic-embed-text")}:
-        raise ValueError("Unsupported local model or endpoint")
-    conn=http.client.HTTPConnection("127.0.0.1",11434,timeout=90)
-    try:
-        conn.request("POST","/api/"+endpoint,json.dumps(dict(model=model,**args)),{"Content-Type":"application/json"})
-        r=conn.getresponse()
-        if r.status!=200: raise RuntimeError("Local model unavailable for "+endpoint)
-        return json.loads(r.read())
-    finally:
-        conn.close()
+    raise PermissionError("Model connections disabled pending privacy validation.")
 
 import re
 TOPICS=[

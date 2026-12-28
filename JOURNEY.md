@@ -45,3 +45,7 @@ I also wanted the desk to work beside an editor. At smaller widths the chart giv
 Build a small set of fictional queries with known answers. Compare exact keyword search against the current synonym ranking. Track whether the right entry appears among the first three results and how often a plan is mistaken for completed work.
 
 For each future entry, use the [milestone template](docs/MILESTONE.md).
+
+## 2026-12-28 — How do I choose between two tools?
+
+I wanted to know whether faster answers were worth extra corrections. The new comparison screen uses the same examples for both tools. I check critical misses first and only use speed, cost or edits to break a perfect tie. The decision stays separate from memory until I confirm it. The example uses fictional results. Live model performance remains unknown.

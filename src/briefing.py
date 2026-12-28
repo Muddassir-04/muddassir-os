@@ -1,6 +1,6 @@
 """Read-only briefing from dated notes. No model, chat tags or new tables."""
 from datetime import timedelta
-import privacy
+import privacy, vault
 from recall import words
 
 KINDS = {"done", "learned", "plan", "blocked", "idea", "note"}
@@ -13,9 +13,22 @@ def daily(db, day):
         "SELECT rowid,stamp,kind,note FROM notes WHERE stamp BETWEEN ? AND ? "
         "ORDER BY stamp DESC,rowid DESC",
         ((day - timedelta(days=29)).isoformat(), day.isoformat()))
-    notes = [(i,d,k,s) for i,d,k,s in rows if k in KINDS and not privacy.BLOCK.search(s)]
+    reviewed=vault.records(db)
+    linked={m.origin for m in reviewed if m.source=="Note"}
+    notes = [(i,d,k,s) for i,d,k,s in rows if str(i) not in linked and k in KINDS and not vault.restricted(s)]
     recent = [r for r in notes if r[1] >= cutoff]
     title = f"Daily briefing   /   {day} IST"
+    priority=vault.focus(db,day)
+    if priority:
+        title+="\n\n"+priority
+    elif reviewed:
+        title+="\n\nNo open reviewed tasks or blockers."
+    if not recent and reviewed:
+        if not priority:
+            latest=next((i for i in reviewed if i.saved<=day.isoformat()),None)
+            if latest:
+                title+="\n\nLatest reviewed memory\n"+latest.cite()
+        return title
     if not recent:
         return title + "\n\nNo eligible notes in the last seven days. Add a plan or a lesson to begin."
 
@@ -34,7 +47,7 @@ def daily(db, day):
         "idea":"What small test could disprove this idea?",
         "note":"Does this observation need a follow-up?"
     }[focus[2]]
-    parts.append("Suggested follow-up\n"+cite(focus)+"\n"+prompt)
+    parts.append(("Recent unlinked note\n"+cite(focus)) if priority else ("Suggested follow-up\n"+cite(focus)+"\n"+prompt))
     keys = words(focus[3]) - SKIP
     related = []
     for row in notes:
@@ -56,3 +69,54 @@ def daily(db, day):
         if items:
             parts.append(heading+" • last seven days\n"+"\n".join(items[:4]))
     return "\n\n".join(parts)
+
+
+def evening(db,day):
+    stamp=day.isoformat()
+    tomorrow=(day+timedelta(days=1)).isoformat()
+    items=[m for m in vault.records(db) if m.saved<=stamp]
+    rows=[(i,k,t) for i,k,t in db.execute(
+        "SELECT rowid,kind,note FROM notes WHERE stamp=? ORDER BY rowid DESC",(stamp,))
+        if k in KINDS and not vault.restricted(t)]
+    linked={m.origin for m in items if m.source=="Note"}
+    parts=[f"Evening review   /   {stamp} IST"]
+    def section(title,lines):
+        if lines:
+            parts.append(title+"\n"+"\n".join(lines))
+    def entries(*kinds):
+        return [f"[{i}] {k.upper()}   {text}" for i,k,text in rows if k in kinds]
+    work=entries("done")
+    section("Recorded as completed today",work)
+    if not work:
+        parts.append("No completed work recorded in today's notes.")
+    section("Learning and observations",entries("learned","idea","note"))
+    section("Unreviewed plans and blockers · check in Memory → From notes",
+            [f"[{i}] {k.upper()}   {t}" for i,k,t in rows
+             if k in ("plan","blocked") and str(i) not in linked])
+    section("Memories saved today · source dates may differ",
+            [m.cite() for m in items if m.saved==stamp and m.state=="Reviewed"])
+    section("Closed items updated today · status changes only",
+            [m.cite() for m in items if m.updated==stamp and m.state in ("Resolved","Dropped")])
+    pending=[m for m in items if m.kind in vault.ACTIONS and m.state=="Open"]
+    pending.sort(key=lambda m:(m.due or "9999-12-31",m.kind!="Blocker",m.id))
+    section("Still open · due today or earlier",[m.cite() for m in pending if m.due and m.due<=stamp])
+    section("Due tomorrow · "+tomorrow,[m.cite() for m in pending if m.due==tomorrow])
+    section("Later or unscheduled",[m.cite() for m in pending if not m.due or m.due>tomorrow])
+    if pending:
+        parts.append("Select an M number to change its status or deadline. Open items stay visible without changing their dates.")
+    else:
+        parts.append("No open reviewed commitments. What would make tomorrow productive?")
+    return "\n\n".join(parts)
+
+
+def period(now):
+    local=now.astimezone(vault.IST)
+    return local.date(), "Evening" if (local.hour,local.minute)>=(17,35) else "Morning"
+
+
+def render(db,now,view="Briefing"):
+    day,automatic=period(now)
+    selected=automatic if view=="Briefing" else view
+    if selected=="Evening":
+        return evening(db,day)
+    return daily(db,day).replace("Daily briefing","Morning plan",1)

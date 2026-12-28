@@ -59,6 +59,7 @@ def attach(app,db,nav_main):
                 return
             count = desk.capture(db,text)
             app.refresh_activity()
+            app.refresh_visible_brief()
             field.delete(0,"end")
             status.set("Saved" if count else "Duplicate skipped")
             field.pack_forget()
@@ -113,7 +114,7 @@ def attach(app,db,nav_main):
                 reveal()
             else:
                 status.set(event)
-        app.after(150,poll)
+        app.poll_timer=app.after(150,poll)
     poll()
     def schedule():
         try:
@@ -121,7 +122,7 @@ def attach(app,db,nav_main):
                 chief.due(db,now())
         except sqlite3.Error:
             status.set("Review save failed")
-        app.after(60000,schedule)
+        app.review_timer=app.after(60000,schedule)
     db.execute("CREATE TABLE IF NOT EXISTS os_options(name TEXT PRIMARY KEY)")
     schedule()
 
@@ -222,5 +223,5 @@ def attach(app,db,nav_main):
     for text,fn in [("Quick dump   F8",reveal),("Ask memory",open_memory),("Chief of Staff",dashboard),
                     ("Experiment lab",lambda:dashboard(section="lab")),
                     ("LinkedIn studio",lambda:dashboard(section="studio")),
-                    ("Minimize desk",app.iconify)]:
+                     ]:
         ui.button(nav_main,text,fn,text=="Quick dump   F8").pack(fill="x",pady=2)

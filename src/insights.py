@@ -64,20 +64,7 @@ def panel(parent,db):
     def show(s):
         view.config(state='normal');view.delete('1.0','end');view.insert('end',s);view.config(state='disabled')
     def refresh():show(summary(db))
-    def generate():
-        text=summary(db)
-        if not groups(db):return refresh()
-        if not privacy.approve(w,text[:1700]):return
-        q=queue.Queue()
-        def work():
-            try:q.put(coach(text))
-            except Exception:q.put('No local response. Check Ollama and qwen3:1.7b.')
-        def poll():
-            if q.empty():w.after(200,poll);return
-            btn.config(state='normal');show('QWEN  /  Suggested practice, verify before use\n\n'+q.get()+'\n\n'+text)
-        btn.config(state='disabled');show('Generating locally with Qwen...')
-        threading.Thread(target=work,daemon=True).start();poll()
     ttk.Button(bar,text='Refresh',command=refresh).pack(side='left')
-    btn=ttk.Button(bar,text='Ask local Qwen for an exercise',command=generate);btn.pack(side='left')
+
     ttk.Label(bar,text='  Inferred signals only. Excluded from reports.').pack(side='left')
     refresh()

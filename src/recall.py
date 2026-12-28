@@ -28,6 +28,18 @@ def words(text):
 
 
 def lookup(db,question):
+    import vault
+    if vault.restricted(question):
+        return "Remove restricted content from the question."
+    matches=vault.find(db,question)
+    original=note_lookup(db,question)
+    if not matches:
+        return original
+    return "Reviewed memories\n\n"+"\n\n".join(m.cite() for m in matches)+"\n\n"+original
+
+
+def note_lookup(db,question):
+    import vault
     if privacy.BLOCK.search(question):
         return "Remove restricted content from the question."
     query=words(question)
@@ -36,7 +48,7 @@ def lookup(db,question):
     docs=[]
     freq=Counter()
     for i,date,kind,text in db.execute("SELECT rowid,stamp,kind,note FROM notes ORDER BY stamp DESC,rowid DESC"):
-        if privacy.BLOCK.search(text) or kind not in ("done","plan","learned","blocked","idea","note"):
+        if vault.restricted(text) or kind not in ("done","plan","learned","blocked","idea","note"):
             continue
         keys=words(text)|{kind}
         docs.append((i,date,kind,text,keys))

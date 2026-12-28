@@ -88,9 +88,15 @@ def gui(db):
     import cockpit,workflow,dashboard as ui
     import chief
     chief.setup(db)
+    import vault, memory_center
+    vault.setup(db)
     today=lambda:dt.datetime.now(IST).date()
     nav,main=ui.shell(app,db,today)
-    ui.label(main,"Daily desk",20,ui.INK).pack(anchor="w")
+    import command_center
+    heading=tk.Frame(main,bg=ui.BG)
+    heading.pack(fill="x")
+    ui.label(heading,"Daily desk",20,ui.INK).pack(side="left")
+    ui.button(heading,"AI Orchestration",lambda:command_center.open_center(app,db)).pack(side="right")
     ui.label(main,"Synthetic notes only   /   No email   /   Models off",10,ui.TEAL).pack(anchor="w",pady=(2,14))
     ui.label(main,"One thought per line. Organize to review suggested labels.").pack(anchor="w")
     entry=ui.editor(main,4)
@@ -100,16 +106,34 @@ def gui(db):
     cockpit.attach(app,db,nav)
     def side(text,fn):
         ui.button(nav,text,fn).pack(fill="x",pady=2)
+    import briefing
+    active_view="Briefing"
+    def refresh_brief():
+        run(active_view if active_view in ("Briefing","Morning","Evening") else "Briefing")
+    def open_center(provider=None):
+        return memory_center.open_center(app,db,refresh_brief,provider)
+    app.open_center=open_center
+    side("Memory",open_center)
     side("Chat topics",lambda:memory.panel(app,db,SECRET))
     side("Daily review",lambda:workflow.panel(app,db,today().isoformat(),SECRET))
     side("Activity",lambda:run("Activity"))
     output=ui.editor(main,6)
     output.pack(fill="both",expand=True,pady=(6,0))
     def show(s):
+        import re
+        def follow(ref):
+            w=app.open_center()
+            if w:
+                w.seek_record(ref)
         app.refresh_activity()
         output.configure(state="normal")
         output.delete("1.0","end")
         output.insert("end",s)
+        for match in re.finditer(r"\[(M\d+)\]",s):
+            key=match.group(1)
+            output.tag_add(key,f"1.0+{match.start()}c",f"1.0+{match.end()}c")
+            output.tag_configure(key,foreground=ui.TEAL,underline=True)
+            output.tag_bind(key,"<Button-1>",lambda event,k=key:follow(k))
         output.configure(state="disabled")
     def analyze(s):
         if SECRET.search(s):
@@ -151,6 +175,8 @@ def gui(db):
     ai=ui.button(bar,"Organize",lambda:analyze(entry.get("1.0","end").strip()))
     ai.pack(side="left")
     def run(mode):
+        nonlocal active_view
+        active_view=mode
         s = entry.get("1.0","end").strip()
         try:
             if mode=="Save notes":
@@ -158,21 +184,43 @@ def gui(db):
                 entry.delete("1.0","end")
                 show(f"{count} new entries saved. Same-day duplicates skipped.\n\n"+brief(db))
             elif mode=="Find related":
-                show(find(db,s))
+                import recall
+                show(recall.lookup(db,s))
             elif mode=="Activity":
                 app.refresh_activity()
                 show(app.activity_summary)
-            elif mode=="Briefing":
-                import briefing
-                show(briefing.daily(db,dt.datetime.now(IST).date()))
+            elif mode in ("Briefing","Morning","Evening"):
+                show(briefing.render(db,dt.datetime.now(IST),mode))
             elif mode=="History":
                 show("\n\n".join(brief(db,d) for d, in db.execute("SELECT DISTINCT stamp FROM notes ORDER BY stamp DESC")) or "No saved entries.")
             else:
                 show(brief(db))
         except (ValueError,sqlite3.Error) as exc:
             show(str(exc))
-    for mode in ("Save notes","Find related","Briefing","Today","History"):
+    for mode in ("Save notes","Briefing","Today","History"):
         ui.button(bar,mode,lambda m=mode:run(m),mode=="Save notes").pack(side="left",padx=2)
+    switcher=tk.Frame(main,bg=ui.BG)
+    switcher.pack(fill="x",before=output.frame,pady=(0,3))
+    ui.label(switcher,"Preview",9).pack(side="left",padx=(0,6))
+    for name in ("Morning","Evening"):
+        ui.button(switcher,name,lambda m=name:run(m)).pack(side="left",padx=2)
+    ui.label(switcher,"Briefing switches at 17:35 IST",9).pack(side="right")
+    boundary=briefing.period(dt.datetime.now(IST))
+    def tick():
+        nonlocal boundary
+        current=briefing.period(dt.datetime.now(IST))
+        if current!=boundary:
+            boundary=current
+            if active_view=="Briefing":
+                run("Briefing")
+        app.brief_timer=app.after(30000,tick)
+    def stop_timers(event):
+        if event.widget is app:
+            for timer in (app.poll_timer,app.review_timer,app.brief_timer):
+                app.after_cancel(timer)
+    app.refresh_visible_brief=lambda:run(active_view) if active_view in ("Briefing","Morning","Evening") else None
+    tick()
+    app.bind("<Destroy>",stop_timers,add="+")
     run("Briefing")
     entry.focus_set()
     return app

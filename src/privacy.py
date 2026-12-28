@@ -4,7 +4,7 @@ import os
 import re
 import stat
 
-BLOCK = re.compile(r"(?i)password|api[ _-]?key|access[ _-]?code|token|credential|secret|bearer|private[ _-]?key|sk-|@|https?://|outlook|mailbox|gmail|companyonly|staffonly|customer|confidential|internal|\d{9,}")
+BLOCK = re.compile(r"(?i)\b(?:e-?mails?|smtp|imap|inbox|corporate|employer|workplace|proprietary|restricted|organization|organisation)\b|password|api[ _-]?key|access[ _-]?code|token|credential|secret|bearer|private[ _-]?key|sk-|@|https?://|outlook|mailbox|gmail|companyonly|staffonly|customer|confidential|internal|\d{9,}")
 
 
 def local_path(path):

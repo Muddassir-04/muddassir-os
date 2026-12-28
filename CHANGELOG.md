@@ -2,7 +2,10 @@
 
 ## Unreleased
 
-Record changes with links to the commits and synthetic checks that verify them.
+## 0.13.0 — 2026-12-28
+
+- Added reviewed memory, local import previews, dated briefings and paired comparisons.
+- Blocked model calls even with the opt-in variable set. Added synthetic regression tests.
 
 ## 0.12.0 · Daily desk redesign
 
