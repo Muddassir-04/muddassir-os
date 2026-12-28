@@ -34,6 +34,12 @@ A second preview used to assign a new random ID to every message. SQLite correct
 
 A ranking test asks which topic to practice if one assistant has ten coding questions and two assistants each have one retrieval question. Retrieval now ranks first. This is a way to choose a practice exercise, not a judgment about competence.
 
+## 28 December 2026 · What should an activity bar count?
+
+One fictional Claude message carried two tags. Counting topic rows would have turned it into two interactions. The new dashboard counts the event once and keeps learning notes separate. It reads dates and counts without reading the body of each note.
+
+I also wanted the desk to work beside an editor. At smaller widths the chart gives way to a text summary under Activity. The [layout tests](tests/test_dashboard.py) exercise three widths and check both workspace shortcuts.
+
 ## Next experiment
 
 Build a small set of fictional queries with known answers. Compare exact keyword search against the current synonym ranking. Track whether the right entry appears among the first three results and how often a plan is mistaken for completed work.

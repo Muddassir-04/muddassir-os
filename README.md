@@ -36,6 +36,12 @@ Open **Chief of Staff → Practice priorities**. The 30-day view groups approved
 
 Browser capture requires confirmation, preview and explicit sending. Reloads and rebuilt pages can still duplicate counts. Use fictional chats only.
 
+### Activity dashboard
+
+The wide layout shows daily learning entries and a count of captured events per assistant. Select **Activity** for a text summary at any window width. A prompt tagged with three topics still counts as one event. Dates reflect when the app recorded the activity. Use **Refresh activity** after a chat import.
+
+Open **Experiment lab** or **LinkedIn studio** from the sidebar. The latter creates fictional local drafts only. Choose **Unpin** on the floating widget when you want other windows to cover it.
+
 ### What runs today
 
 | Component | Behavior |
@@ -47,10 +53,10 @@ Browser capture requires confirmation, preview and explicit sending. Reloads and
 | Browser prototype | User-initiated preview of topic tags from supported sites |
 | Experiments | Compare paired trials and flag added critical misses for human review |
 
-**Public preview v0.11.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
+**Public preview v0.12.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
 
 ### Development
 
-See [testing instructions](docs/TESTING.md) for the 30 Python checks and three JavaScript suites. Record each milestone in the [journal](JOURNEY.md) and [changelog](CHANGELOG.md). Keep personal data, model files and generated reports out of Git.
+See [testing instructions](docs/TESTING.md) for the 32 Python checks and three JavaScript suites. Record each milestone in the [journal](JOURNEY.md) and [changelog](CHANGELOG.md). Keep personal data, model files and generated reports out of Git.
 
 The database is unencrypted and sits outside this checkout. Read [SECURITY.md](SECURITY.md) before trying any integrations.

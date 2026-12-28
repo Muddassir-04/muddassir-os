@@ -4,6 +4,12 @@
 
 Record changes with links to the commits and synthetic checks that verify them.
 
+## 0.12.0 · Daily desk redesign
+
+- Added a dark desktop layout with 30-day learning activity and provider counts.
+- Added direct links to experiments and draft creation, plus a pin toggle on the widget.
+- Tested compact and wide layouts and excluded duplicate topic tags from event totals.
+
 ## 0.11.0 · Cross-platform practice suggestions
 
 - Group questions and possible blockers by provider and topic over 30 days.

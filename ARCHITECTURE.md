@@ -19,6 +19,7 @@ Both database symbols refer to tables in the same SQLite file. Reports use dated
 
 | Path | Responsibility |
 | --- | --- |
+| [src/dashboard.py](src/dashboard.py) | Thirty-day aggregates and responsive desktop layout |
 | [src/desk.py](src/desk.py) | Main editor, storage and history |
 | [src/cockpit.py](src/cockpit.py) | Floating widget, dashboard and review schedule |
 | [src/organizer.py](src/organizer.py) | Rule-based labels |

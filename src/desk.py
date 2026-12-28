@@ -85,26 +85,28 @@ def gui(db):
     from tkinter.scrolledtext import ScrolledText
     app = tk.Tk()
     app.title("Muddassir OS  |  Chief of Staff")
-    app.geometry("820x700")
-    app.minsize(780,490)
-    app.configure(bg="#102b36")
-    def label(s,size,color):
-        tk.Label(app,text=s,bg="#102b36",fg=color,font=("Segoe UI",size,"bold")).pack(anchor="w",padx=24,pady=5)
-    label("Muddassir OS   /   Lab   /   Synthetic notes only",20,"white")
-    label("LOCAL ONLY   /   NO EMAIL     •     Private notes     •     Leave out credentials and company data",10,"#8ce2cf")
-    label("One item per line. Optional labels include Done, Learned, Plan, Idea and Blocked followed by a colon.",9,"white")
-    entry = ScrolledText(app,height=5,wrap="word",font=("Segoe UI",11),padx=12,pady=10)
-    entry.pack(fill="x",padx=24,pady=6)
-    bar = tk.Frame(app,bg="#102b36")
-    bar.pack(fill="x",padx=24,pady=6)
-    import workflow
-    tk.Button(app,text='Chat topics    /    Connect personal chats or import history',command=lambda:memory.panel(app,db,SECRET),bg='#d8f4ef',relief='flat').pack(fill='x',padx=24,pady=3)
-    tk.Button(app,text="Daily review    /    Word report     +     LinkedIn ideas     +     Experiment backlog",command=lambda:workflow.panel(app,db,dt.datetime.now(IST).date().isoformat(),SECRET),bg="#d8f4ef",relief="flat",pady=6).pack(fill="x",padx=24)
-    import cockpit
-    cockpit.attach(app,db)
-    output = ScrolledText(app,wrap="word",font=("Segoe UI",11),padx=16,pady=15,bg="#f4f8f7",fg="#112e39")
-    output.pack(fill="both",expand=True,padx=24,pady=14)
+    import cockpit,workflow,dashboard as ui
+    import chief
+    chief.setup(db)
+    today=lambda:dt.datetime.now(IST).date()
+    nav,main=ui.shell(app,db,today)
+    ui.label(main,"Daily desk",20,ui.INK).pack(anchor="w")
+    ui.label(main,"Synthetic notes only   /   No email   /   Models off",10,ui.TEAL).pack(anchor="w",pady=(2,14))
+    ui.label(main,"One thought per line. Organize to review suggested labels.").pack(anchor="w")
+    entry=ui.editor(main,4)
+    entry.pack(fill="x",pady=7)
+    bar=tk.Frame(main,bg=ui.BG)
+    bar.pack(fill="x",pady=(0,10))
+    cockpit.attach(app,db,nav)
+    def side(text,fn):
+        ui.button(nav,text,fn).pack(fill="x",pady=2)
+    side("Chat topics",lambda:memory.panel(app,db,SECRET))
+    side("Daily review",lambda:workflow.panel(app,db,today().isoformat(),SECRET))
+    side("Activity",lambda:run("Activity"))
+    output=ui.editor(main,6)
+    output.pack(fill="both",expand=True,pady=(6,0))
     def show(s):
+        app.refresh_activity()
         output.configure(state="normal")
         output.delete("1.0","end")
         output.insert("end",s)
@@ -146,7 +148,7 @@ def gui(db):
                 show(f"{n} new entries saved. Original left in editor for reference.\n\n"+tips+"\n\n"+brief(db))
             tk.Button(w,text="Save reviewed lines",command=save).pack(pady=6)
         review()
-    ai=tk.Button(bar,text="Organize",command=lambda:analyze(entry.get("1.0","end").strip()),bg="#90e4cf",relief="flat",padx=8,pady=7)
+    ai=ui.button(bar,"Organize",lambda:analyze(entry.get("1.0","end").strip()))
     ai.pack(side="left")
     def run(mode):
         s = entry.get("1.0","end").strip()
@@ -157,6 +159,9 @@ def gui(db):
                 show(f"{count} new entries saved. Same-day duplicates skipped.\n\n"+brief(db))
             elif mode=="Find related":
                 show(find(db,s))
+            elif mode=="Activity":
+                app.refresh_activity()
+                show(app.activity_summary)
             elif mode=="Briefing":
                 import briefing
                 show(briefing.daily(db,dt.datetime.now(IST).date()))
@@ -167,7 +172,7 @@ def gui(db):
         except (ValueError,sqlite3.Error) as exc:
             show(str(exc))
     for mode in ("Save notes","Find related","Briefing","Today","History"):
-        tk.Button(bar,text=mode,command=lambda m=mode:run(m),font=("Segoe UI",10,"bold"),bg="#90e4cf" if mode=="Save notes" else "white",relief="flat",padx=12,pady=6).pack(side="left",padx=3)
+        ui.button(bar,mode,lambda m=mode:run(m),mode=="Save notes").pack(side="left",padx=2)
     run("Briefing")
     entry.focus_set()
     return app

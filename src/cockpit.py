@@ -31,21 +31,21 @@ def hotkey(events):
         user.UnregisterHotKey(None,1)
 
 
-def attach(app,db):
-    chief.setup(db)
+def attach(app,db,nav_main):
+    import dashboard as ui
     now = lambda: dt.datetime.now(desk.IST)
     today = lambda: now().date()
-    bar = tk.Frame(app,bg="#102b36")
-    bar.pack(fill="x",padx=24,pady=5)
+
+
     events = queue.Queue()
     widget = tk.Toplevel(app)
     widget.title("Muddassir • Quick dump")
     widget.attributes("-topmost",True)
-    widget.geometry("+%d+%d"%(max(0,app.winfo_screenwidth()-520),max(0,app.winfo_screenheight()-300)))
-    widget.configure(bg="#102b36")
+    widget.geometry("+%d+%d"%(max(0,app.winfo_screenwidth()-590),max(0,app.winfo_screenheight()-300)))
+    widget.configure(bg=ui.BG)
     status = tk.StringVar(value="Private • no company data")
-    field = tk.Entry(widget,font=("Segoe UI",12),width=37)
-    tools = tk.Frame(widget,bg="#102b36")
+    field = tk.Entry(widget,bg=ui.PANEL,fg=ui.INK,insertbackground=ui.TEAL,relief="flat",font=("Segoe UI",12),width=37)
+    tools = tk.Frame(widget,bg=ui.BG)
     tools.pack(fill="x")
     def reveal():
         widget.deiconify()
@@ -58,6 +58,7 @@ def attach(app,db):
             if not text:
                 return
             count = desk.capture(db,text)
+            app.refresh_activity()
             field.delete(0,"end")
             status.set("Saved" if count else "Duplicate skipped")
             field.pack_forget()
@@ -69,9 +70,15 @@ def attach(app,db):
     app.bind_all("<F8>",quick)
     field.bind("<Return>",commit)
     field.bind("<Escape>",lambda e:field.pack_forget())
-    tk.Button(tools,text="+ Note",command=reveal,bg="#90e4cf").pack(side="left")
-    tk.Button(tools,text="Desk",command=lambda:(app.deiconify(),app.lift())).pack(side="right")
-    tk.Label(tools,textvariable=status,bg="#102b36",fg="white").pack(side="left",padx=8)
+    ui.button(tools,"+ Note",reveal,True).pack(side="left")
+    def toggle_pin():
+        pinned=not bool(widget.attributes("-topmost"))
+        widget.attributes("-topmost",pinned)
+        pin.configure(text="Unpin" if pinned else "Pin")
+    pin=ui.button(tools,"Unpin",toggle_pin)
+    pin.pack(side="right")
+    ui.button(tools,"Desk",lambda:(app.deiconify(),app.lift())).pack(side="right")
+    tk.Label(tools,textvariable=status,bg=ui.BG,fg="white").pack(side="left",padx=8)
     widget.protocol("WM_DELETE_WINDOW",widget.withdraw)
     if sys.platform=="win32":
         threading.Thread(target=hotkey,args=(events,),daemon=True).start()
@@ -90,8 +97,8 @@ def attach(app,db):
             except Exception:
                 status.set("Tray unavailable")
                 reveal()
-    tk.Button(tools,text="Mic",command=voice,state="disabled").pack(side="right")
-    tk.Button(bar,text="Tray unavailable",state="disabled",command=tray,bg="#d8f4ef",relief="flat").pack(side="right")
+
+
     def poll():
         while not events.empty():
             event = events.get()
@@ -118,14 +125,14 @@ def attach(app,db):
     db.execute("CREATE TABLE IF NOT EXISTS os_options(name TEXT PRIMARY KEY)")
     schedule()
 
-    def dashboard(search=False):
+    def dashboard(search=False,section=None):
         w = tk.Toplevel(app)
         w.title("Chief of Staff   /   Private workspace")
-        w.geometry("920x560")
-        w.configure(bg="#102b36")
-        nav = tk.Frame(w,bg="#102b36")
+        w.geometry("920x600")
+        w.configure(bg=ui.BG)
+        nav = tk.Frame(w,bg=ui.BG)
         nav.pack(side="left",fill="y",padx=10,pady=14)
-        out = ScrolledText(w,wrap="word",font=("Segoe UI",11),padx=18,pady=16,bg="#f4f8f7")
+        out = ScrolledText(w,wrap="word",font=("Segoe UI",11),padx=18,pady=16,bg=ui.PANEL,fg=ui.INK,relief="flat")
         out.pack(fill="both",expand=True,padx=10,pady=14)
         def show(text):
             out.config(state="normal")
@@ -141,9 +148,9 @@ def attach(app,db):
         def lab():
             rows = db.execute("""SELECT id,problem,metric,baseline,trial,added_misses,cases,decision
                 FROM opportunities LEFT JOIN os_experiments ON opportunity=id ORDER BY id DESC""")
-            show("Hypotheses only • review time in seconds per case\n\n"+"\n\n".join(
+            show("Hypotheses only • review time in seconds per case\n\n"+("\n\n".join(
                 f"#{i}   {p}\n{m}\n"+(f"{b}s → {t}s • {n} cases • {a} added critical misses • {d}" if d else "Awaiting trial")
-                for i,p,m,b,t,a,n,d in rows))
+                for i,p,m,b,t,a,n,d in rows) or "Choose Add hypothesis to design a trial."))
         def propose():
             key = next((k for n,k,_ in chief.priorities(db,today()) if n and k!="branding"),"review")
             title,tip = memory.TOPICS[key]
@@ -157,8 +164,8 @@ def attach(app,db):
                 i,b,t,a,n = raw.split()
                 show(chief.experiment(db,int(i),float(b),float(t),int(a),int(n)))
         def studio():
-            show("Draft calendar • review manually • no publishing\n\n"+"\n\n".join(
-                d+"  /  "+k+"\n"+s for d,k,s in db.execute("SELECT * FROM os_drafts ORDER BY day DESC")))
+            show("Draft calendar • review manually • no publishing\n\n"+("\n\n".join(
+                d+"  /  "+k+"\n"+s for d,k,s in db.execute("SELECT * FROM os_drafts ORDER BY day DESC")) or "Choose Create draft to start a fictional example."))
         def newdraft():
             choices = list(chief.EXAMPLES)
             recommended = next((k for _,k,_ in chief.priorities(db,today()) if k in choices),"automation")
@@ -204,13 +211,16 @@ def attach(app,db):
             ("Create draft",newdraft),("Today",lambda:show(chief.review(db,today()))),
             ("Last seven days",lambda:show(chief.review(db,today(),True))),
             ("Toggle snapshots",toggle),("Review archive",archive),("Clear snapshots",erase_reviews)]:
-            tk.Button(nav,text=title,command=lambda f=fn:safe(f),relief="flat",bg="#d8f4ef",width=20).pack(fill="x",pady=3)
-        learning()
+            ui.button(nav,title,lambda f=fn:safe(f)).pack(fill="x",pady=2)
+        safe({'lab':lab,'studio':studio}.get(section,learning))
         if search:
             w.after(100,lambda:safe(rag))
     def open_memory():
         app.deiconify()
         dashboard(search=True)
-    tk.Button(tools,text="Ask memory",command=open_memory,bg="#90e4cf").pack(side="left",padx=3)
-    for text,fn in [("Quick dump   F8",reveal),("Ask memory",open_memory),("Chief of Staff",dashboard),("Minimize desk",app.iconify)]:
-        tk.Button(bar,text=text,command=fn,bg="#90e4cf",relief="flat",padx=12).pack(side="left",padx=3)
+    ui.button(tools,"Ask memory",open_memory).pack(side="left",padx=3)
+    for text,fn in [("Quick dump   F8",reveal),("Ask memory",open_memory),("Chief of Staff",dashboard),
+                    ("Experiment lab",lambda:dashboard(section="lab")),
+                    ("LinkedIn studio",lambda:dashboard(section="studio")),
+                    ("Minimize desk",app.iconify)]:
+        ui.button(nav_main,text,fn,text=="Quick dump   F8").pack(fill="x",pady=2)
