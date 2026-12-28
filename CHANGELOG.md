@@ -4,6 +4,12 @@
 
 Record changes with links to the commits and synthetic checks that verify them.
 
+## 0.10.0 · Offline daily briefing
+
+- Added a read-only startup briefing with dated follow-ups and related evidence.
+- Corrected the planned-status filter so completed work no longer leaks into plan queries.
+- Added four synthetic checks including a six-query recall fixture.
+
 ## 0.9.0 · First public preview
 
 - Added the sanitized Windows desktop prototype with quick entry, offline organization and evidence search.

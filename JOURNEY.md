@@ -22,6 +22,12 @@ The Word export screen rejected restricted text. Calling the underlying writer d
 
 A local inference experiment raised an unresolved telemetry concern. I kept the model disabled and focused on what could work offline. The organizer suggests labels and waits for review. Recall maps related terms such as workflow and automation and retains the date of each match.
 
+## 28 December 2026 · What counts as a plan?
+
+A search for “planned automation” could return completed work about the same workflow. The index grouped terms under “planned” while the status filter expected “plan”. Using a common label fixed that mismatch. The new briefing keeps each source label visible and asks whether an older blocker still matters.
+
+The expected record appeared in the first three matches for all six hand-picked queries in the [fixture](tests/test_briefing.py). This is a regression check. A larger comparison with plain keyword search is still open.
+
 ## Next experiment
 
 Build a small set of fictional queries with known answers. Compare exact keyword search against the current synonym ranking. Track whether the right entry appears among the first three results and how often a plan is mistaken for completed work.

@@ -157,15 +157,18 @@ def gui(db):
                 show(f"{count} new entries saved. Same-day duplicates skipped.\n\n"+brief(db))
             elif mode=="Find related":
                 show(find(db,s))
+            elif mode=="Briefing":
+                import briefing
+                show(briefing.daily(db,dt.datetime.now(IST).date()))
             elif mode=="History":
                 show("\n\n".join(brief(db,d) for d, in db.execute("SELECT DISTINCT stamp FROM notes ORDER BY stamp DESC")) or "No saved entries.")
             else:
                 show(brief(db))
         except (ValueError,sqlite3.Error) as exc:
             show(str(exc))
-    for mode in ("Save notes","Find related","Today","History"):
+    for mode in ("Save notes","Find related","Briefing","Today","History"):
         tk.Button(bar,text=mode,command=lambda m=mode:run(m),font=("Segoe UI",10,"bold"),bg="#90e4cf" if mode=="Save notes" else "white",relief="flat",padx=12,pady=6).pack(side="left",padx=3)
-    run("Today")
+    run("Briefing")
     entry.focus_set()
     return app
 

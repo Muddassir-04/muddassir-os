@@ -8,7 +8,7 @@ GROUPS = (
     "blocked blocker blockers stuck stalled failing broken",
     "done completed complete built finished implemented deployed",
     "learned learnt studied learning practiced",
-    "planned plan plans pending intention tomorrow",
+    "plan planned plans pending intention tomorrow",
     "idea ideas proposal proposed",
     "latency runtime speed delay duration milliseconds",
     "retrieval rag retrieve passages",

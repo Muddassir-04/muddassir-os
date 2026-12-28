@@ -26,6 +26,10 @@ Paste the [example notes](examples/demo.txt) into the main editor.
 2. Click **Ask memory**, type `planned automation` and check the result. The workflow comparison should be labeled **PLAN**. The completed baseline should stay out of this search.
 3. Open **Today** to see completed work, learning and plans separately. Use **F8** in the app for quick entry. Quick entry saves directly on Enter.
 
+### Daily briefing
+
+Open **Briefing** to revisit your latest plan or blocker from the past seven days. The desk also opens on this view. It links up to three related notes from the last 30 days using shared terms and synonyms. Dates use India time. A match is a prompt to review the evidence, never an automatic status change.
+
 ### What runs today
 
 | Component | Behavior |
@@ -37,10 +41,10 @@ Paste the [example notes](examples/demo.txt) into the main editor.
 | Browser prototype | User-initiated preview of topic tags from supported sites |
 | Experiments | Compare paired trials and flag added critical misses for human review |
 
-**Public preview v0.9.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
+**Public preview v0.10.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
 
 ### Development
 
-See [testing instructions](docs/TESTING.md) for the 23 Python checks and three JavaScript suites. Record each milestone in the [journal](JOURNEY.md) and [changelog](CHANGELOG.md). Keep personal data, model files and generated reports out of Git.
+See [testing instructions](docs/TESTING.md) for the 27 Python checks and three JavaScript suites. Record each milestone in the [journal](JOURNEY.md) and [changelog](CHANGELOG.md). Keep personal data, model files and generated reports out of Git.
 
 The database is unencrypted and sits outside this checkout. Read [SECURITY.md](SECURITY.md) before trying any integrations.

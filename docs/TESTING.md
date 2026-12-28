@@ -11,7 +11,7 @@ node tests/test_popup.cjs
 node tests/test_pipeline.cjs
 ```
 
-Expect 23 Python tests and three successful Node exits. JavaScript checks may be silent on success. The Tk tests create temporary windows. The migration rehearsal uses a disposable database. No existing personal database is needed.
+Expect 27 Python tests and three successful Node exits. JavaScript checks may be silent on success. The Tk tests create temporary windows. The migration rehearsal uses a disposable database. No existing personal database is needed.
 
 | Check | Evidence | Limit |
 | --- | --- | --- |
