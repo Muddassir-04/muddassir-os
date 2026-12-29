@@ -53,7 +53,7 @@ Open **Experiment lab** or **LinkedIn studio** from the sidebar. The latter crea
 | Browser prototype | User-initiated preview of topic tags from supported sites |
 | Experiments | Compare paired trials and flag added critical misses for human review |
 
-**Public preview v0.17.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
+**Public preview v0.18.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
 
 ### Development
 
@@ -88,3 +88,9 @@ Duplicate checks compare normalized wording, provider and source day within pend
 The morning briefing ranks up to three open reviewed items. Overdue and due-today commitments come first, then tomorrow’s deadlines, other blockers, items unchanged for seven days and remaining tasks. Click an M number to review its source.
 
 Both briefings can suggest one practice exercise from the last 30 days using the source date or, if unknown, the save date. Two distinct questions or open blockers matching a keyword topic within a project can suggest an experiment. Wording differences can produce false matches. Nothing is scheduled or created.
+
+### Knowledge graph
+
+Open Daily desk → Intelligence → Knowledge graph. Topics shared across more projects appear first. Select a project node to filter the timeline or the topic node to compare projects. Each entry shows the matched word, project, source and review state. Select its M number to inspect the memory. Refresh after edits.
+
+Links use the same five keyword groups as Shared topics. They can miss synonyms and do not imply proficiency or causation. The timeline uses source dates, places undated memories last and shows the current version of each record. No separate graph database is written.

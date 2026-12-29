@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.18.0 — 2026-12-29
+
+- Added an interactive topic and project graph with a source timeline. Verified 66 Python tests and three JavaScript suites.
+
 ## 0.17.0 — 2026-12-29
 
 - Ranked up to three morning priorities and added cited practice and project suggestions. Verified 63 Python tests and three JavaScript suites.

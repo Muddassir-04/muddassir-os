@@ -65,3 +65,7 @@ A second export used to replace the first preview. Now I can review both in one 
 ## 2026-12-29 — A shorter morning plan
 
 I gave tomorrow’s deadlines priority over undated blockers. After seven days without an edit the briefing asks whether an item is still active. A quiet week alone cannot establish that a commitment was neglected. I tested the ordering across New Year and verified that suggestions leave the database unchanged.
+
+## 2026-12-29 — Following a skill across projects
+
+I wanted to compare a lesson in one project with a decision in another. Selecting a topic now exposes the exact word behind each link. A synthetic desktop test selected a project, followed its memory ID and checked that refreshing removed deleted records.
