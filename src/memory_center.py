@@ -240,6 +240,16 @@ def open_center(app,db,refresh,provider=None):
     remove.pack(side="right")
     for text,fn in (("New",lambda:select(None)),("Saved",saved),("From notes",notes)):
         ui.button(header,text,fn).pack(side="left",padx=4)
+    def show_patterns():
+        import patterns
+        from tkinter.scrolledtext import ScrolledText
+        panel = tk.Toplevel(w)
+        panel.title("Shared topics / Reviewed memory")
+        output = ScrolledText(panel, wrap="word", width=78, height=24, padx=16, pady=12)
+        output.pack(fill="both", expand=True)
+        output.insert("1.0", patterns.report(db))
+        output.configure(state="disabled")
+    ui.button(header,"Shared topics",show_patterns).pack(side="left",padx=4)
     ui.button(header,"Preview export",load_file).pack(side="right")
     src.pack(side="right",padx=6)
     saved()

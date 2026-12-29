@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.14.0 — 2026-12-29
+
+- Added Shared topics to Memory and briefings. Verified with 51 Python tests and three JavaScript suites.
+
 ## 0.13.0 — 2026-12-28
 
 - Added reviewed memory, local import previews, dated briefings and paired comparisons.

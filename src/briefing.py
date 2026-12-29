@@ -117,6 +117,7 @@ def period(now):
 def render(db,now,view="Briefing"):
     day,automatic=period(now)
     selected=automatic if view=="Briefing" else view
-    if selected=="Evening":
-        return evening(db,day)
-    return daily(db,day).replace("Daily briefing","Morning plan",1)
+    import patterns
+    base = evening(db,day) if selected=="Evening" else daily(db,day).replace("Daily briefing","Morning plan",1)
+    shared = patterns.report(db, brief=True)
+    return base + ("\n\n" + shared if shared else "")

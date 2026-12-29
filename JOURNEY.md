@@ -49,3 +49,7 @@ For each future entry, use the [milestone template](docs/MILESTONE.md).
 ## 2026-12-28 — How do I choose between two tools?
 
 I wanted to know whether faster answers were worth extra corrections. The new comparison screen uses the same examples for both tools. I check critical misses first and only use speed, cost or edits to break a perfect tie. The decision stays separate from memory until I confirm it. The example uses fictional results. Live model performance remains unknown.
+
+## 2026-12-29 — Connecting reviewed summaries
+
+Repeating a prompt across tools can look like a recurring interest. I now collapse duplicate wording before checking for shared topics. Each suggestion shows two sources so I can judge the connection. Keyword matches can miss paraphrases or link unrelated work. No live accounts are connected.
