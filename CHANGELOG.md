@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.16.0 — 2026-12-29
+
+- Added a shared session queue, multiline suggestions and local capture history. Checked four synthetic provider formats and browser selectors with 59 Python tests and three JavaScript suites.
+
 ## 0.15.0 — 2026-12-29
 
 - Added the read-only Personal Intelligence dashboard with five tabs and clickable evidence. Verified 55 Python tests and three JavaScript suites.

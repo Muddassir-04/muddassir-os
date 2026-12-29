@@ -57,3 +57,7 @@ Repeating a prompt across tools can look like a recurring interest. I now collap
 ## 2026-12-29 — Measuring progress without counting imports as work
 
 Importing an old achievement today could make this week look unusually productive. I used source dates for the weekly comparison and tested a week spanning New Year. The dashboard keeps practice evidence separate from suggested experiments. Clicking a citation opens the reviewed memory.
+
+## 2026-12-29 — Reviewing multiple assistants together
+
+A second export used to replace the first preview. Now I can review both in one session. The queue checks the full message before splitting multiline updates, so a blocked message cannot contribute a seemingly harmless fragment. I chose session-only duplicate checks to avoid retaining fingerprints of private prompts.

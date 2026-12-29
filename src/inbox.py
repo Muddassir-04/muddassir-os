@@ -124,6 +124,38 @@ def proposal(source,when,text,origin="",kind=None):
     return Proposal(source,when,suggested,excerpt,topics or "general",origin)
 
 
+def candidates(provider, when, text):
+    # Reject the entire message before splitting. Never rescue a fragment of a blocked prompt.
+    whole = proposal(provider, when, text)
+    if not whole:
+        return []
+    lines = [re.sub(r"^\s*(?:[-*•]|\d+[.)])\s+", "", row).strip()
+             for row in text.splitlines() if row.strip()]
+    if 1 < len(lines) <= 12 and all(re.match(
+            r"(?i)^(?:i |we |tomorrow\b|idea\b|what if\b|learned\b|decided\b|completed\b)", row)
+            for row in lines):
+        parts = [proposal(provider, when, row) for row in lines]
+        if all(parts):
+            return parts
+    return [whole]
+
+
+def key(item):
+    return item.source, item.observed, vault.clean(item.excerpt).casefold()
+
+
+def merge(queue, items):
+    combined = list(queue)
+    seen = {key(item) for item in queue}
+    for item in items:
+        if key(item) not in seen:
+            if len(combined) >= MAX_ROWS:
+                raise ValueError("Review the current queue first.")
+            combined.append(item)
+            seen.add(key(item))
+    return combined
+
+
 def preview(path,provider):
     if provider not in vault.PROVIDERS:
         raise ValueError("Unknown provider.")
@@ -132,12 +164,31 @@ def preview(path,provider):
     skipped=0
     for blob in blobs(path,provider):
         for when,text in messages(json.loads(blob.decode("utf-8-sig")),provider):
-            p=proposal(provider,when,text)
-            if not p or (when,p.excerpt) in seen:
-                skipped+=1
-                continue
-            if len(proposals)>=MAX_ROWS:
-                raise ValueError("Over 200 candidates. Choose a smaller personal export.")
-            seen.add((when,p.excerpt))
-            proposals.append(p)
+            parts = candidates(provider, when, text)
+            if not parts:
+                skipped += 1
+            for p in parts:
+                identity = key(p)
+                if identity in seen:
+                    skipped += 1
+                    continue
+                if len(proposals)>=MAX_ROWS:
+                    raise ValueError("Over 200 candidates. Choose a smaller personal export.")
+                seen.add(identity)
+                proposals.append(p)
     return proposals,skipped
+
+
+def health(db, queue):
+    saved = vault.records(db)
+    signals = {}
+    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='signals'").fetchone():
+        signals = dict(db.execute("SELECT provider,MAX(seen) FROM signals GROUP BY provider"))
+    lines = ["Local history only. Live connection status is unknown."]
+    for source in vault.PROVIDERS:
+        date = signals.get(source)
+        last = date if isinstance(date,str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}",date) else "none"
+        pending = sum(p.source == source for p in queue)
+        count = sum(m.source == source for m in saved)
+        lines.append(f"{source}   /   {pending} pending   /   {count} reviewed\nLast browser topic date — {last}")
+    return "\n\n".join(lines)

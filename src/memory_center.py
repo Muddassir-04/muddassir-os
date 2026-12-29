@@ -127,10 +127,10 @@ def open_center(app,db,refresh,provider=None):
         for item in rows:
             old=isinstance(item,vault.Item)
             line=(f"M{item.id}  {item.project} / {item.kind} / {item.state}" if old else
-                  f"{item.kind}  /  {item.excerpt[:44]}")
+                  f"{item.source} / {item.kind} / {item.excerpt[:44]}")
             if old and re.fullmatch(r"m\d+",query) and query!=f"m{item.id}":
                 continue
-            if query in (item.cite() if old else line+" "+item.topics+" "+item.source).casefold():
+            if query in (item.cite() if old else line+" "+item.topics+" "+item.excerpt).casefold():
                 visible.append(item)
                 listing.insert("end",line)
         title.config(text=f"{mode} ({len(visible)})")
@@ -161,6 +161,20 @@ def open_center(app,db,refresh,provider=None):
                 break
         switch("Recent unlinked notes",candidates)
 
+    queue = []
+
+    def show_queue():
+        switch("Review queue", queue)
+        status.set("Session only. Closing Memory clears pending items. Summarize each item in your own words.")
+
+    def health():
+        messagebox.showinfo("Capture history", inbox.health(db, queue), parent=w)
+
+    tools = tk.Frame(left, bg=ui.BG)
+    tools.pack(fill="x", before=listing)
+    ui.button(tools,"Queue",show_queue).pack(side="left")
+    ui.button(tools,"Capture history",health).pack(side="left", padx=4)
+
     def load_file():
         if not messagebox.askyesno("Personal export only",
             "Confirm this is a personal chat export with no organizational or email content. "
@@ -175,9 +189,25 @@ def open_center(app,db,refresh,provider=None):
         except Exception:
             status.set("Cannot preview. Check the provider, format, local path and 16 MiB / 200 candidate limits.")
             return
-        switch("Import preview",items)
-        status.set(f"{len(items)} candidates. {skipped} duplicate or filtered entries. Nothing saved. Write your own short summary." if items else
-            "No eligible personal messages recognized. Check format and provider. Nothing saved.")
+        try:
+            combined = inbox.merge(queue, items)
+        except ValueError:
+            return status.set("Queue limit is 200. Review pending items first. Nothing added.")
+        added = len(combined) - len(queue)
+        if not added:
+            return status.set("No new candidates. Check the provider, format or existing queue. Nothing saved.")
+        queue[:] = combined
+        if mode == "Review queue" and isinstance(current,inbox.Proposal):
+            rows[:] = queue
+            fill()
+        else:
+            show_queue()
+        status.set(f"{added} added to queue. {skipped+len(items)-added} duplicate or filtered. Nothing saved. Write your own summary.")
+
+    def remove_candidate():
+        if current in queue:
+            queue.remove(current)
+        switch(mode,[item for item in rows if item!=current])
 
     def choose(event):
         if listing.curselection() and visible[listing.curselection()[0]]!=current:
@@ -193,7 +223,7 @@ def open_center(app,db,refresh,provider=None):
             refresh()
             status.set("Memory deleted. Original source retained.")
         elif current:
-            switch(mode,[item for item in rows if item!=current])
+            remove_candidate()
             status.set("Dismissed from this preview. No source changes.")
 
     def outline():
@@ -227,7 +257,7 @@ def open_center(app,db,refresh,provider=None):
         except sqlite3.Error:
             return status.set("Database unavailable. Your draft is still here.")
         if current and not existing:
-            switch(mode,[item for item in rows if item!=current])
+            remove_candidate()
         else:
             saved()
         refresh()

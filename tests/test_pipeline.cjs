@@ -8,7 +8,12 @@ for(const host of ['chatgpt.com','claude.ai','gemini.google.com','grok.com']){
  const message=element('Explain MCP sample-marker');
  const blocks=[message,element('RAG',true),element('internal Qwen')];
  let id=0;
- const ctx=vm.createContext({location:{hostname:host},document:{hidden:false,querySelectorAll:()=>blocks},
+ const ctx=vm.createContext({location:{hostname:host},document:{hidden:false,querySelectorAll:selector=>selector===({
+     'chatgpt.com':'[data-turn="user"]',
+     'claude.ai':'[data-testid="user-message"]',
+     'gemini.google.com':'user-query',
+     'grok.com':'.message-bubble.user'
+   })[host]?blocks:[]},
    crypto:{randomUUID:()=>String(++id)}});
  run(ctx,'topics');
  const rows=run(ctx,'scan');
