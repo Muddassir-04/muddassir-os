@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.15.0 — 2026-12-29
+
+- Added the read-only Personal Intelligence dashboard with five tabs and clickable evidence. Verified 55 Python tests and three JavaScript suites.
+
 ## 0.14.0 — 2026-12-29
 
 - Added Shared topics to Memory and briefings. Verified with 51 Python tests and three JavaScript suites.

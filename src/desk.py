@@ -97,6 +97,8 @@ def gui(db):
     heading.pack(fill="x")
     ui.label(heading,"Daily desk",20,ui.INK).pack(side="left")
     ui.button(heading,"AI Orchestration",lambda:command_center.open_center(app,db)).pack(side="right")
+    import intelligence
+    ui.button(heading,"Intelligence",lambda:intelligence.show(app,db)).pack(side="right",padx=5)
     ui.label(main,"Synthetic notes only   /   No email   /   Models off",10,ui.TEAL).pack(anchor="w",pady=(2,14))
     ui.label(main,"One thought per line. Organize to review suggested labels.").pack(anchor="w")
     entry=ui.editor(main,4)

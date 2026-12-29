@@ -53,3 +53,7 @@ I wanted to know whether faster answers were worth extra corrections. The new co
 ## 2026-12-29 — Connecting reviewed summaries
 
 Repeating a prompt across tools can look like a recurring interest. I now collapse duplicate wording before checking for shared topics. Each suggestion shows two sources so I can judge the connection. Keyword matches can miss paraphrases or link unrelated work. No live accounts are connected.
+
+## 2026-12-29 — Measuring progress without counting imports as work
+
+Importing an old achievement today could make this week look unusually productive. I used source dates for the weekly comparison and tested a week spanning New Year. The dashboard keeps practice evidence separate from suggested experiments. Clicking a citation opens the reviewed memory.

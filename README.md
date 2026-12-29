@@ -53,7 +53,7 @@ Open **Experiment lab** or **LinkedIn studio** from the sidebar. The latter crea
 | Browser prototype | User-initiated preview of topic tags from supported sites |
 | Experiments | Compare paired trials and flag added critical misses for human review |
 
-**Public preview v0.14.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
+**Public preview v0.15.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
 
 ### Development
 
@@ -70,3 +70,9 @@ Use **Memory** to review fictional imports. Morning and evening briefings link b
 ### Find shared topics
 
 Open Memory → Shared topics. Use distinct approved fictional summaries under the same project from two assistants. Matching keywords cover retrieval, orchestration, evaluation, Python and writing. The briefing shows one match with two citations and a suggested next step. Duplicate wording counts once.
+
+### Personal Intelligence
+
+Open Daily desk → Intelligence. Week compares the last seven calendar days including today in India with the prior seven. Each reviewed lesson or achievement counts once by source date. Undated records stay out of Week and LinkedIn. Click a highlighted M number to inspect its memory, then refresh after edits.
+
+Open work sorts outstanding tasks and blockers by due date. Skills and Experiments use keyword matches across all dates. LinkedIn shows private reflection prompts only. Use fictional examples throughout the demo.
