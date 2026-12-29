@@ -61,3 +61,7 @@ Importing an old achievement today could make this week look unusually productiv
 ## 2026-12-29 — Reviewing multiple assistants together
 
 A second export used to replace the first preview. Now I can review both in one session. The queue checks the full message before splitting multiline updates, so a blocked message cannot contribute a seemingly harmless fragment. I chose session-only duplicate checks to avoid retaining fingerprints of private prompts.
+
+## 2026-12-29 — A shorter morning plan
+
+I gave tomorrow’s deadlines priority over undated blockers. After seven days without an edit the briefing asks whether an item is still active. A quiet week alone cannot establish that a commitment was neglected. I tested the ordering across New Year and verified that suggestions leave the database unchanged.

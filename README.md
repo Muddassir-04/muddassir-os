@@ -53,7 +53,7 @@ Open **Experiment lab** or **LinkedIn studio** from the sidebar. The latter crea
 | Browser prototype | User-initiated preview of topic tags from supported sites |
 | Experiments | Compare paired trials and flag added critical misses for human review |
 
-**Public preview v0.16.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
+**Public preview v0.17.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
 
 ### Development
 
@@ -82,3 +82,9 @@ Open work sorts outstanding tasks and blockers by due date. Skills and Experimen
 Open Memory, choose the assistant and use Preview export with a small fictional JSON or ZIP. Repeat for another assistant. Queue holds up to 200 suggestions until Memory closes. Explicit multiline updates may become separate suggestions. Check the source and label, write your own summary and approve each item individually. Switching selections discards unsaved edits.
 
 Duplicate checks compare normalized wording, provider and source day within pending items. They do not track previously dismissed or summarized prompts. Capture history shows local counts and last browser topic dates only. Browser previews remain topic-only. Live provider formats and connections are unverified.
+
+### Daily priorities
+
+The morning briefing ranks up to three open reviewed items. Overdue and due-today commitments come first, then tomorrow’s deadlines, other blockers, items unchanged for seven days and remaining tasks. Click an M number to review its source.
+
+Both briefings can suggest one practice exercise from the last 30 days using the source date or, if unknown, the save date. Two distinct questions or open blockers matching a keyword topic within a project can suggest an experiment. Wording differences can produce false matches. Nothing is scheduled or created.

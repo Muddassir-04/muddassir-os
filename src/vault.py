@@ -141,23 +141,34 @@ def focus(db,day):
     active=[m for m in items if m.state=="Open" and m.kind in ACTIONS]
     if not active:
         return ""
+    today = day.isoformat()
+    tomorrow = (day + timedelta(days=1)).isoformat()
+    stale = (day - timedelta(days=7)).isoformat()
+
     def rank(m):
-        return (0 if m.due and m.due<=day.isoformat() else 1 if m.kind=="Blocker" else 2,
-                m.due or "9999-12-31",m.saved,m.id)
+        tier = (0 if m.due and m.due <= today else 1 if m.due == tomorrow
+                else 2 if m.kind == "Blocker" else 3 if m.updated <= stale else 4)
+        return tier, m.due or "9999-12-31", m.updated, m.id
+
     active.sort(key=rank)
-    first=active[0]
-    when=first.due
-    reason=("Overdue" if when and when<day.isoformat() else "Due today" if when==day.isoformat()
-            else "Explicit open blocker" if first.kind=="Blocker" else "Next open task")
-    prompt=("Reproduce the obstacle or mark it resolved." if first.kind=="Blocker"
-            else "Choose one testable result or revise the due date.")
-    parts=[f"First priority  /  {reason}\n{first.cite()}\n{prompt}"]
-    related=[i for i in items if i.id!=first.id and i.project.casefold()==first.project.casefold()
-             and i.state=="Reviewed" and i.kind in ("Decision","Lesson","Preference","Achievement")]
+    parts = ["Today's priorities  /  reviewed commitments"]
+    for index, item in enumerate(active[:3], 1):
+        reason = ("Overdue" if item.due and item.due < today else
+                  "Due today" if item.due == today else
+                  "Due tomorrow" if item.due == tomorrow else
+                  "Explicit open blocker" if item.kind == "Blocker" else
+                  "Review due" if item.updated <= stale else "Next open task")
+        if item.updated <= stale:
+            reason += f" · last edited {item.updated}"
+        step = ("Reproduce the obstacle with one small example." if item.kind == "Blocker"
+                else "Define one result you can verify.")
+        if item.updated <= stale:
+            step = "Check whether this is still active before scheduling work."
+        parts.append(f"{index}. {reason}\n{item.cite()}\n{step}")
+    if len(active) > 3:
+        parts.append(f"{len(active)-3} more open. See Intelligence → Open work.")
+    related = [i for i in items if i.project.casefold() == active[0].project.casefold()
+               and i.state == "Reviewed" and i.kind in ("Decision","Lesson","Preference","Achievement")]
     if related:
-        parts.append("Same project  /  supporting context\n"+"\n\n".join(m.cite() for m in related[:2]))
-    if len(active)>1:
-        parts.append(f"Other open items ({len(active)-1})\n"+"\n".join(
-            f"[M{x.id}] {x.project} · {x.body} · {x.due or 'no deadline'}" for x in active[1:4]))
-    parts.append("Why this item? Overdue and due today first, then blockers, then the next task. Open Memory and filter by M number to update it.")
+        parts.append("Context for priority 1\n" + related[0].cite())
     return "\n\n".join(parts)

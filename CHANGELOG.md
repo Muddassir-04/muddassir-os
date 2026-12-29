@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.17.0 — 2026-12-29
+
+- Ranked up to three morning priorities and added cited practice and project suggestions. Verified 63 Python tests and three JavaScript suites.
+
 ## 0.16.0 — 2026-12-29
 
 - Added a shared session queue, multiline suggestions and local capture history. Checked four synthetic provider formats and browser selectors with 59 Python tests and three JavaScript suites.

@@ -120,4 +120,39 @@ def render(db,now,view="Briefing"):
     import patterns
     base = evening(db,day) if selected=="Evening" else daily(db,day).replace("Daily briefing","Morning plan",1)
     shared = patterns.report(db, brief=True)
-    return base + ("\n\n" + shared if shared else "")
+    return "\n\n".join(filter(None, (base, practice(db, day), shared)))
+
+
+def practice(db, day):
+    """Suggest one experiment from recent reviewed evidence without creating a task."""
+    import re
+    from patterns import TOPICS
+    cutoff = (day - timedelta(days=29)).isoformat()
+    groups = {}
+    for item in vault.records(db):
+        if item.state not in ("Open", "Reviewed") or item.kind not in ("Question", "Blocker", "Lesson"):
+            continue
+        when = item.observed or item.saved
+        if not cutoff <= when <= day.isoformat() or item.saved > day.isoformat():
+            continue
+        for topic, (terms, _) in TOPICS.items():
+            if re.search(r"\b(?:" + terms + r")\b", item.body, re.I):
+                key = item.project.casefold(), topic
+                groups.setdefault(key, []).append(item)
+    options = []
+    for (_, topic), entries in groups.items():
+        issues = [m for m in entries if m.kind != "Lesson"]
+        distinct = {}
+        for m in issues:
+            distinct.setdefault(re.sub(r"[\W_]+", " ", m.body.casefold()).strip(), m)
+        evidence = list(distinct.values())[:2] or entries[:1]
+        project = len(evidence) == 2
+        label = "Possible project" if project else "Practice suggestion"
+        reason = ("Two distinct questions or blockers mention this topic." if project else
+                  "Check whether this question or blocker still applies." if issues else
+                  "Apply a recent lesson to a fresh example.")
+        refs = "\n".join(f"[M{m.id}] {m.kind} · {m.body}" for m in evidence)
+        title = f"{label}  /  {evidence[0].project} · {topic}"
+        text = f"{title}\n{reason}\n{refs}\n{TOPICS[topic][1]}"
+        options.append((not project, not issues, -evidence[0].id, text))
+    return min(options)[-1] if options else ""
