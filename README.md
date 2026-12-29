@@ -53,7 +53,7 @@ Open **Experiment lab** or **LinkedIn studio** from the sidebar. The latter crea
 | Browser prototype | User-initiated preview of topic tags from supported sites |
 | Experiments | Compare paired trials and flag added critical misses for human review |
 
-**Public preview v0.19.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
+**Public preview v0.20.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
 
 ### Development
 
@@ -98,3 +98,9 @@ Links use the same five keyword groups as Shared topics. They can miss synonyms 
 ### Career practice
 
 Open Intelligence → Career. Reviewed entries from the last 30 days match five AI/ML tracks by keyword. Undated entries use save dates. Open blockers come first, then tracks without a recorded achievement. Counts reflect records and can overlap across tracks. Select an M number to inspect the suggested focus.
+
+### Projects
+
+Open Intelligence → Projects. Two distinct reviewed questions, ideas or open blockers matching a skill in one project can suggest a test. Check the memory IDs before approving. Saving copies the project title and test plan into the existing local tracker. These persist independently of the memories. Effort and prerequisites are template estimates.
+
+Select Start testing. Manually compare the same ten fictional cases and enter baseline passes, trial passes and new critical misses. Save result records whether passes increased without new critical misses. This small check cannot establish real impact.

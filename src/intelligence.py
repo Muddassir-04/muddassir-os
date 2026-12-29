@@ -106,7 +106,8 @@ def show(app, db):
                 box.insert("end", "\n")
             box.configure(state="disabled")
     ui.button(head, "Refresh", refresh).pack(side="right")
-    import graph
+    import graph, opportunities
+    ui.button(head, 'Projects', lambda:opportunities.show(app,db)).pack(side='right')
     ui.button(head, "Knowledge graph", lambda:graph.show(app,db)).pack(side="right", padx=6)
     refresh()
     return win

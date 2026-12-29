@@ -73,3 +73,7 @@ I wanted to compare a lesson in one project with a decision in another. Selectin
 ## 2026-12-29 — From reading to practice
 
 I wanted a way to turn a lesson into a measurable exercise. The Career tab suggests a small test and points back to a reviewed record. Missing evidence alone cannot establish a skill gap.
+
+## 2026-12-29 — Testing an opportunity
+
+I connected recurring themes to a small experiment. A synthetic test improved from three passes to nine but introduced a critical miss. The tracker correctly recorded a missed target.

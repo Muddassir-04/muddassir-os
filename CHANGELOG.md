@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.20.0 — 2026-12-29
+
+- Added Projects to Intelligence with reviewed proposals and manual trial results. Verified 71 Python tests and three JavaScript suites.
+
 ## 0.19.0 — 2026-12-29
 
 - Added the Career tab with five practice tracks. Verified 68 Python tests and three JavaScript suites.
