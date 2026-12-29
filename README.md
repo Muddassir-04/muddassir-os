@@ -53,7 +53,7 @@ Open **Experiment lab** or **LinkedIn studio** from the sidebar. The latter crea
 | Browser prototype | User-initiated preview of topic tags from supported sites |
 | Experiments | Compare paired trials and flag added critical misses for human review |
 
-**Public preview v0.18.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
+**Public preview v0.19.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
 
 ### Development
 
@@ -94,3 +94,7 @@ Both briefings can suggest one practice exercise from the last 30 days using the
 Open Daily desk → Intelligence → Knowledge graph. Topics shared across more projects appear first. Select a project node to filter the timeline or the topic node to compare projects. Each entry shows the matched word, project, source and review state. Select its M number to inspect the memory. Refresh after edits.
 
 Links use the same five keyword groups as Shared topics. They can miss synonyms and do not imply proficiency or causation. The timeline uses source dates, places undated memories last and shows the current version of each record. No separate graph database is written.
+
+### Career practice
+
+Open Intelligence → Career. Reviewed entries from the last 30 days match five AI/ML tracks by keyword. Undated entries use save dates. Open blockers come first, then tracks without a recorded achievement. Counts reflect records and can overlap across tracks. Select an M number to inspect the suggested focus.

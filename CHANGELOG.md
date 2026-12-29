@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.19.0 — 2026-12-29
+
+- Added the Career tab with five practice tracks. Verified 68 Python tests and three JavaScript suites.
+
 ## 0.18.0 — 2026-12-29
 
 - Added an interactive topic and project graph with a source timeline. Verified 66 Python tests and three JavaScript suites.

@@ -53,6 +53,7 @@ def snapshot(db, day):
     return {
         "Week": weekly,
         "Open work": tasks or ["No open tasks or blockers in reviewed memory."],
+        "Career": career(rows, day),
         "Skills": ["Keyword matches across all dates. These show practice, not proficiency."] +
                   (skills or ["No matching lessons or achievements yet."]),
         "Experiments": gaps or ["No matching questions or open blockers yet."],
@@ -109,3 +110,55 @@ def show(app, db):
     ui.button(head, "Knowledge graph", lambda:graph.show(app,db)).pack(side="right", padx=6)
     refresh()
     return win
+
+
+TRACKS = {
+    "AI orchestration": (r"agents?|orchestration|mcp|tool calling|workflow",
+        "Compare two workflows on five fictional tasks. Record pass counts, critical misses and edits in AI Orchestration."),
+    "ML evaluation": (r"precision|recall|f1|classification|false positives?|evaluation",
+        "Compare two thresholds on held-out synthetic cases. Report precision, recall and one trade-off."),
+    "Retrieval": (r"rag|retrieval|embeddings?|vector search",
+        "Test five answerable questions and two missing answers. Count correct citations and safe abstentions."),
+    "Python and APIs": (r"python|pytest|fastapi|rest api",
+        "Write three offline tests for a local function covering valid, empty and malformed input."),
+    "Model development": (r"model training|scikit-learn|pytorch|regression|classifier",
+        "Train a baseline on fictional data. Compare one change on the same test split and document one failure.")
+}
+
+
+def career(rows, day):
+    start = (day - timedelta(days=29)).isoformat()
+    end = day.isoformat()
+    cards = []
+    missing = []
+    for topic, (terms, challenge) in TRACKS.items():
+        hits = [m for m in rows if m.state in ("Reviewed","Open")
+                and m.kind in ("Lesson","Achievement","Question","Blocker","Decision")
+                and start <= (m.observed or m.saved) <= end and m.saved <= end
+                and re.search(r"\b(?:"+terms+r")\b",m.body,re.I)]
+        if not hits:
+            missing.append(topic)
+            continue
+        results = [m for m in hits if m.kind == "Achievement"]
+        blockers = [m for m in hits if m.kind == "Blocker"]
+        anchor = (blockers or results or hits)[0]
+        if blockers:
+            action = "First reproduce the open blocker on a small example."
+        elif results:
+            action = "Portfolio exercise — document the baseline, measured change and one limitation."
+        else:
+            action = "No matching achievement recorded. Try a small exercise."
+        counts = " · ".join(f"{k} {sum(m.kind==k for m in hits)}" for k in ("Lesson","Decision","Achievement"))
+        card = f"{topic}   /   {counts}\n{action}\n{challenge}\n{line(anchor)}"
+        if not anchor.observed:
+            card += f"\nIncluded by save date {anchor.saved}"
+        cards.append((not blockers, bool(results), -anchor.id, card))
+    intro = "AI/ML practice · last 30 days\nKeyword matches in reviewed records. Counts describe evidence, not proficiency."
+    out = [intro]
+    for i, (_, _, _, card) in enumerate(sorted(cards)):
+        out.append(("Suggested next focus\n" if i == 0 else "") + card)
+    if missing:
+        out.append("No recent matching evidence — " + ", ".join(missing))
+    if not cards:
+        out.append("Optional starting exercise\n"+TRACKS["AI orchestration"][1])
+    return out

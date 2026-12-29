@@ -60,7 +60,7 @@ class Intelligence(unittest.TestCase):
         win = intelligence.show(root,self.db)
         win.update()
         tabs = next(w for w in win.winfo_children() if isinstance(w,ttk.Notebook))
-        self.assertEqual(len(tabs.tabs()),5)
+        self.assertEqual(len(tabs.tabs()),6)
 
         tabs.select(1)
         win.update()
@@ -71,3 +71,25 @@ class Intelligence(unittest.TestCase):
         box.event_generate("<Motion>",x=x+1,y=y+1)
         box.event_generate("<Button-1>",x=x+1,y=y+1)
         root.review_center.seek_record.assert_called_once_with("M1")
+
+    def test_career_focus(self):
+        self.add("Blocker","MCP routing")
+        self.add("Achievement","Python tests passed")
+        self.add("Lesson","RAG practice")
+        before = self.db.total_changes
+        text = self.view("Career")
+        self.assertIn("Suggested next focus\nAI orchestration",text)
+        self.assertIn("[M1]",text)
+        self.assertIn("Portfolio exercise",text)
+        self.assertIn("No matching achievement",text)
+        self.assertEqual(before,self.db.total_changes)
+
+    def test_career_scope(self):
+        self.add("Blocker","Python issue",state="Resolved")
+        self.add("Lesson","RAG",observed="2025-12-04")
+        self.add("Task","Try MCP")
+        self.assertIn("Optional starting exercise",self.view("Career"))
+        self.add("Decision","Use recall",observed="2025-12-05")
+        self.assertIn("Suggested next focus\nML evaluation",self.view("Career"))
+        self.db.execute("UPDATE reviewed_memory SET body='recall password' WHERE id=4")
+        self.assertNotIn("[M4]",self.view("Career"))
