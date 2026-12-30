@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.21.0 — 2026-12-30
+
+- Added an offline editorial planner and conflict checks. Verified 74 Python tests and three JavaScript suites.
+
 ## 0.20.0 — 2026-12-29
 
 - Added Projects to Intelligence with reviewed proposals and manual trial results. Verified 71 Python tests and three JavaScript suites.

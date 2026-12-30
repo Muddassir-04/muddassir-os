@@ -53,7 +53,7 @@ Open **Experiment lab** or **LinkedIn studio** from the sidebar. The latter crea
 | Browser prototype | User-initiated preview of topic tags from supported sites |
 | Experiments | Compare paired trials and flag added critical misses for human review |
 
-**Public preview v0.20.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
+**Public preview v0.21.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
 
 ### Development
 
@@ -104,3 +104,7 @@ Open Intelligence → Career. Reviewed entries from the last 30 days match five 
 Open Intelligence → Projects. Two distinct reviewed questions, ideas or open blockers matching a skill in one project can suggest a test. Check the memory IDs before approving. Saving copies the project title and test plan into the existing local tracker. These persist independently of the memories. Effort and prerequisites are template estimates.
 
 Select Start testing. Manually compare the same ten fictional cases and enter baseline passes, trial passes and new critical misses. Save result records whether passes increased without new critical misses. This small check cannot establish real impact.
+
+### Editorial planner
+
+LinkedIn studio → Create draft opens a private editor. Choose or enter a date and press Load date. One local plaintext draft per day. Topic suggestions use reviewed lessons and achievements. Repeated topics within 13 days either side get a warning. Story, carousel and infographic prompts are templates. Review every draft manually. Filters cannot guarantee privacy. No publishing or scheduling.

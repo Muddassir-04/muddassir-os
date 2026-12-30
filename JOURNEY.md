@@ -77,3 +77,7 @@ I wanted a way to turn a lesson into a measurable exercise. The Career tab sugge
 ## 2026-12-29 — Testing an opportunity
 
 I connected recurring themes to a small experiment. A synthetic test improved from three passes to nine but introduced a critical miss. The tracker correctly recorded a missed target.
+
+## 2026-12-30 — Keeping the writing separate from the evidence
+
+The planner shows relevant memory IDs beside a hook but starts new drafts blank. I tested that edits clear approval, competing changes cannot silently overwrite a draft, and repeating the same wording on another day is blocked.

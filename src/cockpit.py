@@ -166,16 +166,10 @@ def attach(app,db,nav_main):
                 show(chief.experiment(db,int(i),float(b),float(t),int(a),int(n)))
         def studio():
             show("Draft calendar • review manually • no publishing\n\n"+("\n\n".join(
-                d+"  /  "+k+"\n"+s for d,k,s in db.execute("SELECT * FROM os_drafts ORDER BY day DESC")) or "Choose Create draft to start a fictional example."))
+                d+"  /  "+k+"\n"+s for d,k,s in db.execute("SELECT * FROM os_drafts ORDER BY day DESC")) or "Choose Create draft for prompts or to edit a calendar date."))
         def newdraft():
-            choices = list(chief.EXAMPLES)
-            recommended = next((k for _,k,_ in chief.priorities(db,today()) if k in choices),"automation")
-            key = ask("Choose a fictional example from "+", ".join(choices)+"\nSuggested topic — "+recommended)
-            if key in choices:
-                day = ask("Draft calendar date YYYY-MM-DD. One draft per date.")
-                if day:
-                    chief.draft(db,dt.date.fromisoformat(day),key)
-                    studio()
+            import editorial
+            editorial.planner(w,db,studio)
         def rag():
             import recall
             query=simpledialog.askstring("Ask memory","Search saved notes offline. Try 'blocked' or 'planned automation'.",parent=w)
