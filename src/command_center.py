@@ -161,6 +161,8 @@ def open_center(app,db):
         box.pack(fill="both",expand=True,padx=12,pady=12)
         box.insert("1.0",engine.demonstration())
         box.configure(state="disabled")
+    import advisor
+    action(top,"Advisor",lambda:advisor.show(w,db,state["current"])).pack(side="right",padx=3)
     action(top,"Example",example).pack(side="right")
     menu.bind("<<ComboboxSelected>>",choose)
     for title,fn in (("New",new),("Plan",lambda:view(engine.plan)),

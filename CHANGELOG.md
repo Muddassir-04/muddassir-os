@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.22.0 — 2026-12-30
+
+- Added offline tool advice for saved comparisons. Verified 78 Python tests and three JavaScript suites.
+
 ## 0.21.0 — 2026-12-30
 
 - Added an offline editorial planner and conflict checks. Verified 74 Python tests and three JavaScript suites.

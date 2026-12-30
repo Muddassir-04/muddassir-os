@@ -81,3 +81,7 @@ I connected recurring themes to a small experiment. A synthetic test improved fr
 ## 2026-12-30 — Keeping the writing separate from the evidence
 
 The planner shows relevant memory IDs beside a hook but starts new drafts blank. I tested that edits clear approval, competing changes cannot silently overwrite a draft, and repeating the same wording on another day is blocked.
+
+## 2026-12-30 — Choosing a tool for another test
+
+In a fictional comparison, the fastest approach cost more and needed more edits. Switching priorities changed the suggestion. A critical miss stopped selection even when the other approach passed.

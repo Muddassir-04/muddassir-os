@@ -53,7 +53,7 @@ Open **Experiment lab** or **LinkedIn studio** from the sidebar. The latter crea
 | Browser prototype | User-initiated preview of topic tags from supported sites |
 | Experiments | Compare paired trials and flag added critical misses for human review |
 
-**Public preview v0.21.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
+**Public preview v0.22.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
 
 ### Development
 
@@ -108,3 +108,7 @@ Select Start testing. Manually compare the same ten fictional cases and enter ba
 ### Editorial planner
 
 LinkedIn studio → Create draft opens a private editor. Choose or enter a date and press Load date. One local plaintext draft per day. Topic suggestions use reviewed lessons and achievements. Repeated topics within 13 days either side get a warning. Story, carousel and infographic prompts are templates. Review every draft manually. Filters cannot guarantee privacy. No publishing or scheduling.
+
+### Tool advisor
+
+AI Orchestration → Advisor compares one saved study at a time. Only confirm approaches independently verified for offline use. Confirmations reset on study change. Three or more paired examples are required. Any critical miss stops selection. Eligible approaches must pass every case. Compare median seconds, total USD or total edits. The manual workflow runs no models and the advisor cannot verify privacy or generalize beyond entered results.
