@@ -1,5 +1,8 @@
 (()=>{
 function tags(text){
+ if(typeof text!=="string")return [];
+ text=text.normalize("NFKC");
+ if(/[\p{Cf}]|\b(?:e-?mails?|smtp|imap|inbox|corporate|employer|workplace|proprietary|restricted|organization|organisation|client|nda|login|passphrase)\b|www\.|:\/\/|\\|(?:\d[\s().+-]*){9}/iu.test(text))return [];
  if(/credential|bearer|private[ _-]?key|\d{9,}|access[ _-]?code|companyonly|staffonly|confidential|internal|customer|https?:\/\/|password|secret|access code|api[ _-]?key|token|@|outlook|gmail|mailbox|sk-/i.test(text))return [];
  return Object.entries({review:/alert|false positive|qwen|outlier/i,drift:/drift|shap|recall|precision/i,retrieval:/\brag\b|retriev/i,automation:/\bmcp\b|n8n|workflow|orchestrat|connector/i,branding:/linkedin|carousel/i,agents:/agentic|ai agents?|langgraph/i,data:/postgres|database|sql|pandas/i,models:/machine learning|scikit|classification|training a model/i,coding:/python|fastapi|debugging/i}).filter(([k,r])=>r.test(text)).map(([k])=>k)
 }

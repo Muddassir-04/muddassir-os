@@ -85,3 +85,7 @@ The planner shows relevant memory IDs beside a hook but starts new drafts blank.
 ## 2026-12-30 — Choosing a tool for another test
 
 In a fictional comparison, the fastest approach cost more and needed more edits. Switching priorities changed the suggestion. A critical miss stopped selection even when the other approach passed.
+
+## 2026-12-30 — When a preview arrives late
+
+I simulated stopping a preview before the page returned results and switching chats while scanning. Both cases now leave Save disabled. Mixed layouts also exposed a problem with stopping at the first matching selector. The scanner now checks multiple selectors and collapses nested matches.

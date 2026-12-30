@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.23.0 — 2026-12-30
+
+- Updated extension source to 1.6 with mixed-layout collection, preview cancellation and tab rechecks. Verified 78 Python tests and three JavaScript suites.
+
 ## 0.22.0 — 2026-12-30
 
 - Added offline tool advice for saved comparisons. Verified 78 Python tests and three JavaScript suites.

@@ -9,16 +9,16 @@ const sources = {
 function collect(doc,host,nodes=new Map()){
  const texts=new Set();
  function add(el){
-   if(!el || !el.getClientRects().length ||
-      el.closest('[contenteditable="true"],form,[data-message-author-role="assistant"],[data-turn="assistant"]') ||
-      el.querySelector('textarea,[contenteditable="true"],[data-message-author-role="assistant"],[data-turn="assistant"]'))return;
+   if(!el || typeof el.innerText!=="string" || !el.getClientRects().length ||
+      el.closest('[contenteditable]:not([contenteditable="false"]),[aria-hidden="true"],[hidden],form,[data-message-author-role="assistant"],[data-turn="assistant"]') ||
+      el.querySelector('textarea,[contenteditable]:not([contenteditable="false"]),[aria-hidden="true"],[hidden],[data-message-author-role="assistant"],[data-turn="assistant"]'))return;
    const text=el.innerText.trim();
    if(text && text.length<=8000 && !texts.has(text)){texts.add(text);nodes.set(text,el);}
  }
- if(!sources[host])return [];
+ if(!Object.hasOwn(sources,host))return [];
  for(const selector of sources[host][1]){
    for(const node of doc.querySelectorAll(selector))add(node);
-   if(texts.size)break;
+
  }
  if(!texts.size && host==="chatgpt.com"){
    for(const h of doc.querySelectorAll('main h5, main h6, main [role="heading"], [role="main"] h5, [role="main"] h6')){
@@ -28,7 +28,16 @@ function collect(doc,host,nodes=new Map()){
         !/ChatGPT said:|You said:/i.test(body.innerText))add(body);
    }
  }
- return [...texts];
+ // Mixed page layouts can expose both a wrapper and its child.
+ const entries=[...nodes.entries()];
+ const elements=new Set(nodes.values());
+ return entries.filter(([,node])=>{
+   for(let p=node.parentElement;p;p=p.parentElement)if(elements.has(p))return false;
+   return true;
+ }).sort(([,a],[,b])=>{
+   const pos=a.compareDocumentPosition?.(b)||0;
+   return pos&4?-1:pos&2?1:0;
+ }).map(([text])=>text);
 }
 if(typeof module!=="undefined")module.exports={collect};
 else {

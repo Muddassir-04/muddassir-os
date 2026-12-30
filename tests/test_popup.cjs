@@ -41,4 +41,21 @@ for(const file of ["worker.js","popup.js"]){
  assert.equal(requests,0);
  await nodes.stop.onclick();
  assert.equal(clears,2);
+ let release;
+ context.chrome.scripting.executeScript=()=>new Promise(resolve=>{release=resolve});
+ const delayed=nodes.review.onclick();
+ await new Promise(resolve=>setImmediate(resolve));
+ await nodes.stop.onclick();
+ release([{result:[{provider:"ChatGPT",event:"00000000-0000-4000-8000-000000000001",kind:"question",topics:["retrieval"]}]}]);
+ await delayed;
+ assert.equal(nodes.save.disabled,true);
+ assert.match(nodes.status.textContent,/cleared/);
+ context.chrome.scripting.executeScript=async()=>{
+   context.chrome.tabs.query=async()=>[{id:1,url:"https://chatgpt.com/c/other"}];
+   return [{result:[]}];
+ };
+ await nodes.review.onclick();
+ assert.equal(nodes.save.disabled,true);
+ assert.match(nodes.status.textContent,/Chat changed/);
+ assert.equal(requests,0);
 })().catch(e=>{console.error(e);process.exitCode=1});

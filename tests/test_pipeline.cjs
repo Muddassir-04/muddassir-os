@@ -34,3 +34,15 @@ for(const host of ['chatgpt.com','claude.ai','gemini.google.com','grok.com']){
  run(ctx,'topics');
  assert.equal(run(ctx,'scan').length,0);
 }
+
+{
+ const {collect}=require("../bridge/scan.js");
+ const {tags}=require("../bridge/topics.js");
+ const outer=element("Explain RAG and MCP"),child=element("Explain RAG"),other=element("Explain Python");
+ child.parentElement=outer;
+ const doc={querySelectorAll:s=>s.includes("data-turn")?[outer,other]:[child]};
+ assert.deepEqual(collect(doc,"chatgpt.com"),[outer.innerText,other.innerText]);
+ assert.deepEqual(collect(doc,"unknown.invalid"),[]);
+ for(const value of ["ｅｍａｉｌ","pass\u200bword","client","123 456 789","www.example.invalid"])
+   assert.deepEqual(tags("Explain Python "+value),[]);
+}
