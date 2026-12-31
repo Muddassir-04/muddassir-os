@@ -35,7 +35,7 @@ class DashboardTests(unittest.TestCase):
                 root.geometry(f"{width}x510+0+0")
                 root.update()
                 buttons={c.cget("text"):c for c in walk(root) if isinstance(c,tk.Button) and c.winfo_toplevel()==root}
-                for name in ("Save notes","Briefing","History","Activity","LinkedIn studio","Experiment lab"):
+                for name in ("Save notes","Briefing","History","Activity","LinkedIn studio","Experiment lab","Intelligence","AI Orchestration","Find related","Evening"):
                     b=buttons[name]
                     self.assertTrue(b.winfo_ismapped(),(width,name))
                     self.assertGreaterEqual(b.winfo_width(),b.winfo_reqwidth(),(width,name))
@@ -48,3 +48,23 @@ class DashboardTests(unittest.TestCase):
                 panel=next(c for c in root.winfo_children() if isinstance(c,tk.Toplevel) and "Chief of Staff" in c.title())
                 self.assertTrue(any(result in c.get("1.0","end") for c in walk(panel) if isinstance(c,tk.Text)))
                 panel.destroy()
+
+    def test_quick_note(self):
+        with patch.object(cockpit,"hotkey",lambda _:None):
+            root=desk.gui(self.db)
+        self.addCleanup(root.destroy)
+        root.update()
+        entry=next(c for c in walk(root) if isinstance(c,tk.Text) and c.winfo_toplevel()==root and c["state"]=="normal")
+        entry.insert("end","Plan: synthetic case\n\nLearned: small example")
+        root.update()
+        self.assertTrue(any("2 lines" in c["text"] for c in walk(root) if isinstance(c,tk.Label)))
+        entry.focus_force()
+        root.update()
+        entry.event_generate("<Control-Return>")
+        root.update()
+        self.assertEqual(self.db.execute("SELECT count(*) FROM notes").fetchone()[0],2)
+        self.assertEqual(entry.get("1.0","end-1c"),"")
+        entry.insert("end","Plan:")
+        entry.event_generate("<Control-Return>")
+        root.update()
+        self.assertEqual(entry.get("1.0","end-1c"),"Plan:")

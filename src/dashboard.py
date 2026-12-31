@@ -43,6 +43,14 @@ def editor(parent, height):
                         font=("Segoe UI",11), relief="flat", bd=0, padx=14, pady=10)
 
 
+def nav_button(nav,text,fn,primary=False):
+    if text in ("Experiment lab","Memory"):
+        label(nav,"CREATE" if text=="Experiment lab" else "REVIEW",8,BLUE).pack(anchor="w",pady=(6,2))
+    item=button(nav,text,fn,primary)
+    item.configure(anchor="w",pady=3,padx=12,width=17)
+    item.pack(fill="x",pady=1)
+
+
 def shell(app, db, today):
     app.geometry(f"{min(1140,app.winfo_screenwidth()-50)}x{min(740,app.winfo_screenheight()-95)}")
     app.minsize(780,510)
@@ -50,7 +58,7 @@ def shell(app, db, today):
     nav=tk.Frame(app,bg=BG)
     nav.pack(side="left",fill="y",padx=(14,6),pady=16)
     label(nav,"Muddassir OS",15,TEAL).pack(anchor="w",pady=(0,4))
-    label(nav,"DESKTOP LAB",9).pack(anchor="w",pady=(0,14))
+    label(nav,"WORKSPACE",8,BLUE).pack(anchor="w",pady=(0,3))
     main=tk.Frame(app,bg=BG)
     main.pack(side="left",fill="both",expand=True,padx=12,pady=14)
     aside=tk.Frame(app,width=248,bg=PANEL)
@@ -99,6 +107,9 @@ def shell(app, db, today):
             "Captured events by assistant\n"+"\n".join(f"{p}   {v}" for p,v in events.items())+
             "\n\nOne event may have multiple topics. Dates show capture time. "
             "These counts do not measure proficiency.")
+        if 1 < chart.winfo_height() < 420:
+            chart.scale("all",0,0,1,(chart.winfo_height()-12)/420)
+    chart.bind("<Configure>",lambda event:refresh())
     app.refresh_activity=refresh
     refresh()
     return nav, main

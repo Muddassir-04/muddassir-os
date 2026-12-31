@@ -99,15 +99,27 @@ def gui(db):
     ui.button(heading,"AI Orchestration",lambda:command_center.open_center(app,db)).pack(side="right")
     import intelligence
     ui.button(heading,"Intelligence",lambda:intelligence.show(app,db)).pack(side="right",padx=5)
-    ui.label(main,"Synthetic notes only   /   No email   /   Models off",10,ui.TEAL).pack(anchor="w",pady=(2,14))
-    ui.label(main,"One thought per line. Organize to review suggested labels.").pack(anchor="w")
-    entry=ui.editor(main,4)
-    entry.pack(fill="x",pady=7)
-    bar=tk.Frame(main,bg=ui.BG)
-    bar.pack(fill="x",pady=(0,10))
+    ui.label(main,"Synthetic only   /   No email   /   Models off",9,ui.TEAL).pack(anchor="w",pady=(0,8))
+    capture_panel=tk.Frame(main,bg=ui.PANEL)
+    capture_panel.pack(fill="x",pady=(0,8))
+    strip=tk.Frame(capture_panel,bg=ui.PANEL)
+    strip.pack(fill="x",padx=10,pady=(6,0))
+    counter=ui.label(strip,"",9,ui.BLUE)
+    counter.pack(side="right")
+    ui.label(strip,"QUICK NOTE     One thought per line",9).pack(side="left")
+    entry=ui.editor(capture_panel,3)
+    entry.pack(fill="x")
+    bar=tk.Frame(capture_panel,bg=ui.PANEL)
+    bar.pack(fill="x",padx=8,pady=(0,6))
+    def count_lines(event=None):
+        n=sum(bool(line.strip()) for line in entry.get("1.0","end").splitlines())
+        counter.config(text=f"{n} line{'s' if n!=1 else ''}   /   Ctrl+Enter to save")
+        entry.edit_modified(False)
+    entry.bind("<<Modified>>",count_lines)
+    count_lines()
     cockpit.attach(app,db,nav)
     def side(text,fn):
-        ui.button(nav,text,fn).pack(fill="x",pady=2)
+        ui.nav_button(nav,text,fn)
     import briefing
     active_view="Briefing"
     def refresh_brief():
@@ -131,6 +143,8 @@ def gui(db):
         output.configure(state="normal")
         output.delete("1.0","end")
         output.insert("end",s)
+        output.tag_add("heading","1.0","1.end")
+        output.yview_moveto(0)
         for match in re.finditer(r"\[(M\d+)\]",s):
             key=match.group(1)
             output.tag_add(key,f"1.0+{match.start()}c",f"1.0+{match.end()}c")
@@ -175,13 +189,26 @@ def gui(db):
             tk.Button(w,text="Save reviewed lines",command=save).pack(pady=6)
         review()
     ai=ui.button(bar,"Organize",lambda:analyze(entry.get("1.0","end").strip()))
-    ai.pack(side="left")
+    ai.pack(side="left",padx=2)
+    ui.button(bar,"Save notes",lambda:run("Save notes"),True).pack(side="left",before=ai)
+    ui.button(bar,"Find related",lambda:run("Find related")).pack(side="left",padx=2)
+    entry.bind("<Control-Return>",lambda event:(run("Save notes"),"break")[1])
+    app.bind("<Control-l>",lambda event:(entry.focus_set(),"break")[1])
+    tabs={}
+    def highlight(mode):
+        for title,button in tabs.items():
+            selected=title==mode
+            button.configure(bg=ui.BLUE if selected else ui.PANEL,fg=ui.BG if selected else ui.INK)
+
     def run(mode):
         nonlocal active_view
         active_view=mode
+        highlight(mode)
         s = entry.get("1.0","end").strip()
         try:
             if mode=="Save notes":
+                if not s:
+                    return show("Write a note first. Use Ctrl+L to focus the editor.")
                 count = capture(db,s)
                 entry.delete("1.0","end")
                 show(f"{count} new entries saved. Same-day duplicates skipped.\n\n"+brief(db))
@@ -199,14 +226,14 @@ def gui(db):
                 show(brief(db))
         except (ValueError,sqlite3.Error) as exc:
             show(str(exc))
-    for mode in ("Save notes","Briefing","Today","History"):
-        ui.button(bar,mode,lambda m=mode:run(m),mode=="Save notes").pack(side="left",padx=2)
     switcher=tk.Frame(main,bg=ui.BG)
-    switcher.pack(fill="x",before=output.frame,pady=(0,3))
-    ui.label(switcher,"Preview",9).pack(side="left",padx=(0,6))
-    for name in ("Morning","Evening"):
-        ui.button(switcher,name,lambda m=name:run(m)).pack(side="left",padx=2)
-    ui.label(switcher,"Briefing switches at 17:35 IST",9).pack(side="right")
+    switcher.pack(fill="x",before=output.frame,pady=(0,2))
+    for name in ("Briefing","Today","History","Morning","Evening"):
+        button=ui.button(switcher,name,lambda m=name:run(m))
+        button.configure(padx=7,pady=4)
+        button.pack(side="left",padx=(0,4))
+        tabs[name]=button
+    output.tag_configure("heading",foreground=ui.BLUE,font=("Segoe UI",12,"bold"),spacing3=6)
     boundary=briefing.period(dt.datetime.now(IST))
     def tick():
         nonlocal boundary

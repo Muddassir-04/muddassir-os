@@ -53,7 +53,7 @@ Open **Experiment lab** or **LinkedIn studio** from the sidebar. The latter crea
 | Browser prototype | User-initiated preview of topic tags from supported sites |
 | Experiments | Compare paired trials and flag added critical misses for human review |
 
-**Public preview v0.23.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
+**Public preview v0.24.0** · Model inference is disabled in the launcher. Semantic retrieval, MCP and voice code are experimental. The demo does not require accounts, email access or cloud inference. It cannot reconstruct full chat histories.
 
 ### Development
 
@@ -116,3 +116,7 @@ AI Orchestration → Advisor compares one saved study at a time. Only confirm ap
 ### Capture reliability
 
 Extension 1.6 checks the active tab and URL after preview and before each local transfer. Stop invalidates pending work but cannot recall an in-flight request. Acknowledgements include ignored duplicates. Reloads can still duplicate counts. Tests use synthetic pages only. Live layouts and pairing remain unverified.
+
+### Daily desk shortcuts
+
+Ctrl+L focuses Quick note in the main window. Enter separates notes. Ctrl+Enter saves directly. Choose Organize first for label review. Find related uses the editor text without saving it. Briefing follows local India time and switches at 17:35. Morning and Evening pin a preview. Activity opens the 30-day summary even when the chart is hidden.

@@ -218,4 +218,4 @@ def attach(app,db,nav_main):
                     ("Experiment lab",lambda:dashboard(section="lab")),
                     ("LinkedIn studio",lambda:dashboard(section="studio")),
                      ]:
-        ui.button(nav_main,text,fn,text=="Quick dump   F8").pack(fill="x",pady=2)
+        ui.nav_button(nav_main,text,fn,text=="Quick dump   F8")

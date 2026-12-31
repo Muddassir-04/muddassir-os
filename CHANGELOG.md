@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.24.0 — 2026-12-31
+
+- Updated Daily desk navigation, capture shortcuts and adaptive chart spacing. Verified 79 Python tests and three JavaScript suites.
+
 ## 0.23.0 — 2026-12-30
 
 - Updated extension source to 1.6 with mixed-layout collection, preview cancellation and tab rechecks. Verified 78 Python tests and three JavaScript suites.

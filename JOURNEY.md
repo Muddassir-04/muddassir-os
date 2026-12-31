@@ -89,3 +89,7 @@ In a fictional comparison, the fastest approach cost more and needed more edits.
 ## 2026-12-30 — When a preview arrives late
 
 I simulated stopping a preview before the page returned results and switching chats while scanning. Both cases now leave Save disabled. Mixed layouts also exposed a problem with stopping at the first matching selector. The scanner now checks multiple selectors and collapses nested matches.
+
+## 2026-12-31 — Faster capture
+
+I separated actions on the current draft from navigation between saved views. I checked the main controls at three widths and tested that a failed keyboard save keeps the draft in place.
